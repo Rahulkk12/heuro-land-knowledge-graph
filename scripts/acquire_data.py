@@ -99,6 +99,16 @@ def save_json(path: Path, payload: dict) -> None:
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+def strip_volatile(obj):
+    """Drop API self-reported execution timings (POWER returns a fresh
+    /times object on every call) so copies can be compared at DATA level."""
+    if isinstance(obj, dict):
+        return {k: strip_volatile(v) for k, v in obj.items() if k != "times"}
+    if isinstance(obj, list):
+        return [strip_volatile(v) for v in obj]
+    return obj
+
+
 def write_raw(path: Path, data: bytes) -> tuple[Path, str]:
     """Write a raw artifact WITHOUT ever overwriting an existing file.
 
@@ -155,10 +165,6 @@ def acquire_power(skip: bool) -> dict:
 
     payload = resp.json()
     out_path = out_dir / "NASA_POWER_daily_point_20261001_20261031_refetch.json"
-    body = json.dumps(payload, indent=2, ensure_ascii=False).encode("utf-8")
-    actual, file_status = write_raw(out_path, body)
-    result["saved_to"] = actual.relative_to(ROOT).as_posix()
-    result["file_status"] = file_status  # written | kept | variant (never overwritten)
 
     # Compare parameter values with the original stored download (if present)
     if existing:
@@ -175,8 +181,30 @@ def acquire_power(skip: bool) -> dict:
         diffs = {k: v for k, v in diffs.items() if v}
         result["matches_original_download"] = not diffs
         result["differences"] = diffs or None
+
+    # Data-level duplicate check: /times execution timings differ on every
+    # call, so byte comparison would spawn a new clone on every run. A file
+    # is written ONLY when the data itself differs from every stored copy.
+    stored_files = sorted(out_dir.glob("*.json"))
+    dup = next(
+        (p for p in stored_files
+         if strip_volatile(json.loads(p.read_text(encoding="utf-8")))
+         == strip_volatile(payload)),
+        None,
+    )
+    if dup is None:
+        body = json.dumps(payload, indent=2, ensure_ascii=False).encode("utf-8")
+        actual, file_status = write_raw(out_path, body)
+        result["saved_to"] = actual.relative_to(ROOT).as_posix()
+        result["file_status"] = file_status  # written | kept | variant
+    else:
+        result["saved_to"] = dup.relative_to(ROOT).as_posix()
+        result["file_status"] = (
+            "kept - identical DATA already stored; only the API's timing "
+            "metadata differs, so no new file was written"
+        )
     result["status"] = "ok"
-    print(f"[POWER] fetched OK -> {result['saved_to']}")
+    print(f"[POWER] fetched OK ({result['file_status']}) -> {result['saved_to']}")
     return result
 
 

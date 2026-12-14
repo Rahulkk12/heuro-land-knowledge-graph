@@ -179,6 +179,9 @@ Gaps found at audit time and how they were handled:
 
 1. **NASA POWER** — re-fetches the assignment endpoint and compares it with the
    stored download: `matches_original_download: true`, 0 differing values.
+   A re-fetch file is written **only when the data itself differs** from every
+   stored copy (the API's own `/times` execution timings change on every call,
+   so byte comparison would spawn a duplicate on each run).
 2. **OpenStreetMap** — the 5 km Overpass query with **mirror fallback**
    (overpass-api.de → kumi.systems → private.coffee); skipped when a raw export
    already exists unless `--refresh-overpass` is given (the main instance had
