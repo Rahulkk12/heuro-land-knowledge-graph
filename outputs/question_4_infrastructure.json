@@ -10,13 +10,13 @@
   },
   "interpretation_notes": [
     "The parcel has NO machine-readable polygon (BhuNaksha publishes only a rendered map image), so every distance is measured from the APPROXIMATE VILLAGE CENTROID (29.137756, 77.716220) and is an ESTIMATE - distance_basis column says so on every row.",
-    "Distances are geodesic metres (PostGIS ST_Distance on geography).",
+    "Distances are geodesic metres (PostGIS ST_Distance on geography), measured to the NEAREST POINT of each feature (a long railway or canal counts by how close it comes to the centroid, not its length).",
     "Features come from OpenStreetMap (ODbL): 'nearby' means mapped within 5 km of the centroid, not a survey of the parcel frontage."
   ],
   "subqueries": [
     {
       "block_id": "Q4",
-      "sql": "WITH centroid AS (\n    SELECT centroid AS geom FROM villages WHERE village_id = 'VL_118661'\n)\nSELECT i.asset_id,\n       i.asset_type,\n       COALESCE(NULLIF(i.name, ''), NULLIF(i.ref, ''), i.osm_id) AS label,\n       i.ref,\n       i.osm_id,\n       round(ST_Distance(c.geom::geography, i.geometry::geography)::numeric, 1)\n           AS distance_metres,\n       'village_centroid_estimate' AS distance_basis,\n       'ESTIMATED - measured from approximate village centroid, NOT from parcel boundary'\n           AS distance_note\nFROM infrastructure i, centroid c\nWHERE ST_Distance(c.geom::geography, i.geometry::geography) <= 5000\n  AND (i.name <> '' OR i.ref <> '' OR i.asset_type IN ('railway_station', 'water'))\nORDER BY i.asset_type, distance_metres",
+      "sql": "WITH centroid AS (\n    SELECT centroid AS geom FROM villages WHERE village_id = 'VL_118661'\n)\nSELECT i.asset_id,\n       i.asset_type,\n       COALESCE(NULLIF(i.name, ''), NULLIF(i.ref, ''), i.osm_id) AS label,\n       i.ref,\n       i.osm_id,\n       round(ST_Distance(c.geom::geography, i.geometry::geography)::numeric, 1)\n           AS distance_metres,\n       'village_centroid_estimate' AS distance_basis,\n       'ESTIMATED - measured from approximate village centroid, NOT from parcel '\n           || 'boundary; distance is to the NEAREST POINT of the feature'\n           AS distance_note\nFROM infrastructure i, centroid c\nWHERE ST_Distance(c.geom::geography, i.geometry::geography) <= 5000\n  AND (i.name <> '' OR i.ref <> '' OR i.asset_type IN ('railway_station', 'water'))\nORDER BY i.asset_type, distance_metres",
       "row_count": 72,
       "rows": [
         {
@@ -27,7 +27,7 @@
           "osm_id": "way/1470016076",
           "distance_metres": 903.7,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016078",
@@ -37,7 +37,7 @@
           "osm_id": "way/1470016078",
           "distance_metres": 903.7,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016075",
@@ -47,7 +47,7 @@
           "osm_id": "way/1470016075",
           "distance_metres": 903.8,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016079",
@@ -57,7 +57,7 @@
           "osm_id": "way/1470016079",
           "distance_metres": 928.6,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016080",
@@ -67,7 +67,7 @@
           "osm_id": "way/1470016080",
           "distance_metres": 930.8,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016074",
@@ -77,7 +77,7 @@
           "osm_id": "way/1470016074",
           "distance_metres": 945.7,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016073",
@@ -87,7 +87,7 @@
           "osm_id": "way/1470016073",
           "distance_metres": 947.7,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1307307560",
@@ -97,7 +97,7 @@
           "osm_id": "way/1307307560",
           "distance_metres": 1036.0,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016081",
@@ -107,7 +107,7 @@
           "osm_id": "way/1470016081",
           "distance_metres": 1083.2,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016091",
@@ -117,7 +117,7 @@
           "osm_id": "way/1470016091",
           "distance_metres": 1123.3,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016092",
@@ -127,7 +127,7 @@
           "osm_id": "way/1470016092",
           "distance_metres": 1552.9,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016072",
@@ -137,7 +137,7 @@
           "osm_id": "way/1470016072",
           "distance_metres": 1558.7,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1469763333",
@@ -147,7 +147,7 @@
           "osm_id": "way/1469763333",
           "distance_metres": 1944.0,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1469763332",
@@ -157,7 +157,7 @@
           "osm_id": "way/1469763332",
           "distance_metres": 1971.1,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1469763330",
@@ -167,7 +167,7 @@
           "osm_id": "way/1469763330",
           "distance_metres": 2053.0,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1317579099",
@@ -177,7 +177,7 @@
           "osm_id": "way/1317579099",
           "distance_metres": 2364.4,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1317579098",
@@ -187,7 +187,7 @@
           "osm_id": "way/1317579098",
           "distance_metres": 2394.9,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1469763336",
@@ -197,7 +197,7 @@
           "osm_id": "way/1469763336",
           "distance_metres": 2999.2,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1303842024",
@@ -207,7 +207,7 @@
           "osm_id": "way/1303842024",
           "distance_metres": 3056.9,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1317579101",
@@ -217,7 +217,7 @@
           "osm_id": "way/1317579101",
           "distance_metres": 3074.8,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1317579100",
@@ -227,7 +227,7 @@
           "osm_id": "way/1317579100",
           "distance_metres": 3099.4,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1469763335",
@@ -237,7 +237,7 @@
           "osm_id": "way/1469763335",
           "distance_metres": 3126.7,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1469763331",
@@ -247,7 +247,7 @@
           "osm_id": "way/1469763331",
           "distance_metres": 4061.2,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470020334",
@@ -257,7 +257,7 @@
           "osm_id": "way/1470020334",
           "distance_metres": 4920.0,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470020333",
@@ -267,7 +267,7 @@
           "osm_id": "way/1470020333",
           "distance_metres": 4949.3,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_node_6125521634",
@@ -277,7 +277,7 @@
           "osm_id": "node/6125521634",
           "distance_metres": 1743.8,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1469763340",
@@ -287,7 +287,7 @@
           "osm_id": "way/1469763340",
           "distance_metres": 3263.9,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_105776161",
@@ -297,7 +297,7 @@
           "osm_id": "way/105776161",
           "distance_metres": 245.0,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_105776163",
@@ -307,7 +307,7 @@
           "osm_id": "way/105776163",
           "distance_metres": 258.4,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1303842030",
@@ -317,7 +317,7 @@
           "osm_id": "way/1303842030",
           "distance_metres": 1772.2,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1469851033",
@@ -327,7 +327,7 @@
           "osm_id": "way/1469851033",
           "distance_metres": 1778.9,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1469851032",
@@ -337,7 +337,7 @@
           "osm_id": "way/1469851032",
           "distance_metres": 1792.8,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_105776149",
@@ -347,7 +347,7 @@
           "osm_id": "way/105776149",
           "distance_metres": 1875.2,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_105776126",
@@ -357,7 +357,7 @@
           "osm_id": "way/105776126",
           "distance_metres": 1876.2,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1337329009",
@@ -367,7 +367,7 @@
           "osm_id": "way/1337329009",
           "distance_metres": 1884.4,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_105776127",
@@ -377,7 +377,7 @@
           "osm_id": "way/105776127",
           "distance_metres": 1894.4,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_105776147",
@@ -387,7 +387,7 @@
           "osm_id": "way/105776147",
           "distance_metres": 1895.7,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_511116623",
@@ -397,7 +397,7 @@
           "osm_id": "way/511116623",
           "distance_metres": 2438.8,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1337329010",
@@ -407,7 +407,7 @@
           "osm_id": "way/1337329010",
           "distance_metres": 2816.1,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1589189980",
@@ -417,7 +417,7 @@
           "osm_id": "way/1589189980",
           "distance_metres": 2831.0,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1589189981",
@@ -427,7 +427,7 @@
           "osm_id": "way/1589189981",
           "distance_metres": 4508.6,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_105776160",
@@ -437,7 +437,7 @@
           "osm_id": "way/105776160",
           "distance_metres": 4533.8,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016077",
@@ -447,7 +447,7 @@
           "osm_id": "way/1470016077",
           "distance_metres": 848.3,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016082",
@@ -457,7 +457,7 @@
           "osm_id": "way/1470016082",
           "distance_metres": 1085.2,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016090",
@@ -467,7 +467,7 @@
           "osm_id": "way/1470016090",
           "distance_metres": 1236.6,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016088",
@@ -477,7 +477,7 @@
           "osm_id": "way/1470016088",
           "distance_metres": 1241.4,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016089",
@@ -487,7 +487,7 @@
           "osm_id": "way/1470016089",
           "distance_metres": 1256.5,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1344132601",
@@ -497,7 +497,7 @@
           "osm_id": "way/1344132601",
           "distance_metres": 1355.0,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016095",
@@ -507,7 +507,7 @@
           "osm_id": "way/1470016095",
           "distance_metres": 1658.0,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016093",
@@ -517,7 +517,7 @@
           "osm_id": "way/1470016093",
           "distance_metres": 1659.8,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016094",
@@ -527,7 +527,7 @@
           "osm_id": "way/1470016094",
           "distance_metres": 1667.9,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016096",
@@ -537,7 +537,7 @@
           "osm_id": "way/1470016096",
           "distance_metres": 2113.1,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016098",
@@ -547,7 +547,7 @@
           "osm_id": "way/1470016098",
           "distance_metres": 2215.3,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016097",
@@ -557,7 +557,7 @@
           "osm_id": "way/1470016097",
           "distance_metres": 2226.5,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_relation_13679486",
@@ -567,7 +567,7 @@
           "osm_id": "relation/13679486",
           "distance_metres": 2766.1,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_328702919",
@@ -577,7 +577,7 @@
           "osm_id": "way/328702919",
           "distance_metres": 2766.1,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_987504712",
@@ -587,7 +587,7 @@
           "osm_id": "way/987504712",
           "distance_metres": 2955.6,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1344132602",
@@ -597,7 +597,7 @@
           "osm_id": "way/1344132602",
           "distance_metres": 2959.4,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1343469043",
@@ -607,7 +607,7 @@
           "osm_id": "way/1343469043",
           "distance_metres": 3157.5,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1343469042",
@@ -617,7 +617,7 @@
           "osm_id": "way/1343469042",
           "distance_metres": 3169.3,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_44508628",
@@ -627,7 +627,7 @@
           "osm_id": "way/44508628",
           "distance_metres": 3289.0,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470027812",
@@ -637,7 +637,7 @@
           "osm_id": "way/1470027812",
           "distance_metres": 3990.7,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016112",
@@ -647,7 +647,7 @@
           "osm_id": "way/1470016112",
           "distance_metres": 4369.4,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016110",
@@ -657,7 +657,7 @@
           "osm_id": "way/1470016110",
           "distance_metres": 4372.6,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1470016111",
@@ -667,7 +667,7 @@
           "osm_id": "way/1470016111",
           "distance_metres": 4385.7,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1469763369",
@@ -677,7 +677,7 @@
           "osm_id": "way/1469763369",
           "distance_metres": 4415.7,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1469763365",
@@ -687,7 +687,7 @@
           "osm_id": "way/1469763365",
           "distance_metres": 4416.1,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1469763368",
@@ -697,7 +697,7 @@
           "osm_id": "way/1469763368",
           "distance_metres": 4417.5,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1469763367",
@@ -707,7 +707,7 @@
           "osm_id": "way/1469763367",
           "distance_metres": 4419.6,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1469763366",
@@ -717,7 +717,7 @@
           "osm_id": "way/1469763366",
           "distance_metres": 4420.8,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_44509201",
@@ -727,7 +727,7 @@
           "osm_id": "way/44509201",
           "distance_metres": 4447.4,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         },
         {
           "asset_id": "INF_way_1353430936",
@@ -737,7 +737,7 @@
           "osm_id": "way/1353430936",
           "distance_metres": 4541.7,
           "distance_basis": "village_centroid_estimate",
-          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary; distance is to the NEAREST POINT of the feature"
         }
       ]
     },

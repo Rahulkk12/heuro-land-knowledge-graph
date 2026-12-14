@@ -3,22 +3,6 @@
   "raw_root": "G:\\heuro-land-knowledge-graph\\data\\raw",
   "files": [
     {
-      "file": "data/raw/acquisition_report.json",
-      "format": "JSON",
-      "size_bytes": 2814,
-      "sha256": "bcdf328c487da263b3ef65cc45d6d5ba31d2648563b301f7ee3e67a0ce513a65",
-      "json_valid": true,
-      "geojson_type": null,
-      "feature_count": 0,
-      "generator": null,
-      "copyright": null,
-      "timestamp": null,
-      "geometry_types": {},
-      "empty_geometries": [],
-      "out_of_range_coordinates": [],
-      "notable_tags": {}
-    },
-    {
       "file": "data/raw/appeears/ebe29700-0033-48f6-879f-613c6627763a.zip",
       "format": "ZIP",
       "size_bytes": 24142,
@@ -227,7 +211,7 @@
       "file": "data/raw/nasa_power/NASA_POWER_daily_point_20261001_20261031_refetch.json",
       "format": "JSON",
       "size_bytes": 3602,
-      "sha256": "1e83c30ae222bf01bb33b79b7b3cdf869f96d804e6969b71b65c1f685677874c",
+      "sha256": "b370ce8d1cdbbaa7258db74ce60cef30513a03f2d8df35fc1a084cd7b0d2b95e",
       "json_valid": true,
       "geojson_type": "Feature",
       "feature_count": 1,
@@ -300,6 +284,29 @@
       }
     },
     {
+      "file": "data/raw/satellite/gibs_MODIS_Terra_CorrectedReflectance_TrueColor_2026-10-10.png",
+      "format": "PNG",
+      "size_bytes": 73875,
+      "sha256": "7c0ca579081d68b46d0540f1aceab7fd162665bc303f5ead24d2c05e813b0b80",
+      "inspected": false
+    },
+    {
+      "file": "data/raw/satellite/gibs_MODIS_Terra_CorrectedReflectance_TrueColor_2026-10-10_metadata.json",
+      "format": "JSON",
+      "size_bytes": 2630,
+      "sha256": "45951f1f7cfe2782b1cbef5c9451255aefd5f6cc4ca97bea3fce4a5b1eb676ee",
+      "json_valid": true,
+      "geojson_type": null,
+      "feature_count": 0,
+      "generator": null,
+      "copyright": null,
+      "timestamp": null,
+      "geometry_types": {},
+      "empty_geometries": [],
+      "out_of_range_coordinates": [],
+      "notable_tags": {}
+    },
+    {
       "file": "data/raw/satellite/gibs_MODIS_Terra_CorrectedReflectance_TrueColor_2026-10-15.png",
       "format": "PNG",
       "size_bytes": 48972,
@@ -310,7 +317,7 @@
       "file": "data/raw/satellite/gibs_MODIS_Terra_CorrectedReflectance_TrueColor_2026-10-15_metadata.json",
       "format": "JSON",
       "size_bytes": 1295,
-      "sha256": "7d915e5f4f00b2a76196b6aad4b18a21f2c104cbd310ace6181ea25e7274dc82",
+      "sha256": "745cfe739d9f2832cc61caa72da3de0a60784de5cb3f5cc075b77427d16d13fd",
       "json_valid": true,
       "geojson_type": null,
       "feature_count": 0,

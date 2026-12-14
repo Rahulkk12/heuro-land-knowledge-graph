@@ -243,6 +243,12 @@ def test_q5_observations_and_land_cover_absence():
     assert q["land_cover_status"]["status"] == "UNAVAILABLE"
     # units come from the API metadata, not typed in
     assert blocks["Q5a"]["rows"][0]["temp_unit"] == "C"
+    # GIBS: at least one tile, and at least one must pass the quality gate
+    # (the first download was a near-blank tile and is retained + labelled)
+    assert blocks["Q5d"]["row_count"] >= 1
+    usable = [r for r in blocks["Q5d"]["rows"]
+              if "usable imagery" in str(r.get("confidence_status", "")).lower()]
+    assert usable, "at least one GIBS tile must be labelled as usable imagery"
 
 
 def test_q6_edge_list_matches_graph():

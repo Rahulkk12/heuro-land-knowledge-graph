@@ -87,7 +87,8 @@ SELECT i.asset_id,
        round(ST_Distance(c.geom::geography, i.geometry::geography)::numeric, 1)
            AS distance_metres,
        'village_centroid_estimate' AS distance_basis,
-       'ESTIMATED - measured from approximate village centroid, NOT from parcel boundary'
+       'ESTIMATED - measured from approximate village centroid, NOT from parcel '
+           || 'boundary; distance is to the NEAREST POINT of the feature'
            AS distance_note
 FROM infrastructure i, centroid c
 WHERE ST_Distance(c.geom::geography, i.geometry::geography) <= 5000
@@ -151,8 +152,11 @@ SELECT dataset, product_id, layer,
 FROM data_availability
 WHERE product_id = 'MCD12Q1.061';
 
--- Q5d: satellite imagery reference (GIBS - imagery, not measurements)
-SELECT image_id, layer_identifier, observation_date, crs, image_url, access_date
+-- Q5d: satellite imagery reference (GIBS - imagery, not measurements).
+-- Two rows exist on purpose: the usable tile plus the first download that
+-- turned out to be near-blank (kept as evidence, labelled in confidence_status).
+SELECT image_id, layer_identifier, observation_date, crs, image_url, access_date,
+       confidence_status
 FROM satellite_images
 ORDER BY observation_date;
 

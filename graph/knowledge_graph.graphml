@@ -3930,13 +3930,21 @@
   <data key="d31">SRTM swath count (non-voided swaths) Actual=2</data>
   <data key="d4">VERIFIED</data>
 </node>
+<node id="GIBS_MODIS_Terra_CorrectedReflectance_TrueColor_2026-10-10">
+  <data key="d0">satellite_image</data>
+  <data key="d1">GIBS MODIS_Terra_CorrectedReflectance_TrueColor 2026-10-10</data>
+  <data key="d33">MODIS_Terra_CorrectedReflectance_TrueColor</data>
+  <data key="d23">2026-10-10</data>
+  <data key="d34">2026-12-15</data>
+  <data key="d4">VERIFIED usable imagery: mean=[124.2, 132.7, 129.0], stddev=27.4, nodata=0.0</data>
+</node>
 <node id="GIBS_MODIS_Terra_CorrectedReflectance_TrueColor_2026-10-15">
   <data key="d0">satellite_image</data>
   <data key="d1">GIBS MODIS_Terra_CorrectedReflectance_TrueColor 2026-10-15</data>
   <data key="d33">MODIS_Terra_CorrectedReflectance_TrueColor</data>
   <data key="d23">2026-10-15</data>
   <data key="d34">2026-12-15</data>
-  <data key="d4">VERIFIED (image downloaded and opened successfully)</data>
+  <data key="d4">DOWNLOADED_OK_BUT_UNUSABLE - near-blank/no-data tile (mean=[249.9, 249.6, 247.7], stddev=4.6, nodata=0.0); retained as evidence, superseded by a tile passing the quality gate</data>
 </node>
 <node id="AVAIL_MCD12Q1_LC_TYPE1">
   <data key="d0">data_availability</data>
@@ -6446,10 +6454,15 @@
   <data key="d38">has_satellite_observation</data>
   <data key="d39">VERIFIED</data>
 </edge>
+<edge source="P_118661_798" target="GIBS_MODIS_Terra_CorrectedReflectance_TrueColor_2026-10-10">
+  <data key="d38">observed_in</data>
+  <data key="d44">imagery reference, not a measurement</data>
+  <data key="d39">VERIFIED usable imagery: mean=[124.2, 132.7, 129.0], stddev=27.4, nodata=0.0</data>
+</edge>
 <edge source="P_118661_798" target="GIBS_MODIS_Terra_CorrectedReflectance_TrueColor_2026-10-15">
   <data key="d38">observed_in</data>
   <data key="d44">imagery reference, not a measurement</data>
-  <data key="d39">VERIFIED (image downloaded and opened successfully)</data>
+  <data key="d39">DOWNLOADED_OK_BUT_UNUSABLE - near-blank/no-data tile (mean=[249.9, 249.6, 247.7], stddev=4.6, nodata=0.0); retained as evidence, superseded by a tile passing the quality gate</data>
 </edge>
 <edge source="CLM_20261001" target="LOC_MATAUR_CENTROID">
   <data key="d38">refers_to_location</data>

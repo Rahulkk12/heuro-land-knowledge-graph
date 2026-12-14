@@ -4,17 +4,19 @@
   "generated": "2026-12-15",
   "generated_by": "scripts/answer_questions.py (SQL executed against PostgreSQL 16 + PostGIS; no answer hand-typed)",
   "query_source": "sql/queries.sql",
-  "row_count_total": 36,
+  "row_count_total": 37,
   "confidence_summary": {
     "VERIFIED (re-fetch on 2026-12-14 matched this file exactly)": 31,
     "VERIFIED": 3,
-    "UNAVAILABLE": 1
+    "UNAVAILABLE": 1,
+    "VERIFIED usable imagery: mean=[124.2, 132.7, 129.0], stddev=27.4, nodata=0.0": 1,
+    "DOWNLOADED_OK_BUT_UNUSABLE - near-blank/no-data tile (mean=[249.9, 249.6, 247.7], stddev=4.6, nodata=0.0); retained as evidence, superseded by a tile passing the quality gate": 1
   },
   "interpretation_notes": [
     "Climate: NASA POWER daily point data for 2026-10-01..2026-10-31 (31/31 days present, 0 NASA fill values in this dataset); units are the units declared by the API (C, mm/day, MJ/m^2/day).",
     "Satellite: AppEEARS point task at the Mataur centroid - NDVI (MOD13Q1.061, 2 composites) and elevation (SRTMGL1, 230.0 m).",
     "LAND COVER (MCD12Q1.061 LC_Type1) for the requested period is UNAVAILABLE: the bundle contains no results CSV and no granule. The absence is reported from the data_availability table - no value was invented, no other year substituted, no NDVI used as a land-cover proxy.",
-    "GIBS imagery is a visual reference only (see satellite_images); it carries no NDVI/land-cover/elevation values."
+    "GIBS imagery is a visual reference only (see satellite_images); it carries no NDVI/land-cover/elevation values. The first download (2026-10-15) turned out to be a near-blank tile and is retained and labelled as such; a usable tile passing the documented quality gate is used instead - both records are in the results."
   ],
   "subqueries": [
     {
@@ -393,16 +395,26 @@
     },
     {
       "block_id": "Q5d",
-      "sql": "SELECT image_id, layer_identifier, observation_date, crs, image_url, access_date\nFROM satellite_images\nORDER BY observation_date;",
-      "row_count": 1,
+      "sql": "SELECT image_id, layer_identifier, observation_date, crs, image_url, access_date,\n       confidence_status\nFROM satellite_images\nORDER BY observation_date;",
+      "row_count": 2,
       "rows": [
+        {
+          "image_id": "GIBS_MODIS_Terra_CorrectedReflectance_TrueColor_2026-10-10",
+          "layer_identifier": "MODIS_Terra_CorrectedReflectance_TrueColor",
+          "observation_date": "2026-10-10",
+          "crs": "EPSG:4326",
+          "image_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&CRS=EPSG%3A4326&BBOX=28.99%2C77.57%2C29.29%2C77.87&WIDTH=1024&HEIGHT=1024&FORMAT=image%2Fpng&TIME=2026-10-10&STYLES=",
+          "access_date": "2026-12-15",
+          "confidence_status": "VERIFIED usable imagery: mean=[124.2, 132.7, 129.0], stddev=27.4, nodata=0.0"
+        },
         {
           "image_id": "GIBS_MODIS_Terra_CorrectedReflectance_TrueColor_2026-10-15",
           "layer_identifier": "MODIS_Terra_CorrectedReflectance_TrueColor",
           "observation_date": "2026-10-15",
           "crs": "EPSG:4326",
           "image_url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=MODIS_Terra_CorrectedReflectance_TrueColor&CRS=EPSG%3A4326&BBOX=28.99%2C77.57%2C29.29%2C77.87&WIDTH=1024&HEIGHT=1024&FORMAT=image%2Fpng&TIME=2026-10-15&STYLES=",
-          "access_date": "2026-12-15"
+          "access_date": "2026-12-15",
+          "confidence_status": "DOWNLOADED_OK_BUT_UNUSABLE - near-blank/no-data tile (mean=[249.9, 249.6, 247.7], stddev=4.6, nodata=0.0); retained as evidence, superseded by a tile passing the quality gate"
         }
       ]
     }

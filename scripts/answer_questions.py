@@ -90,7 +90,9 @@ NOTES = {
         "a rendered map image), so every distance is measured from the "
         "APPROXIMATE VILLAGE CENTROID (29.137756, 77.716220) and is an "
         "ESTIMATE - distance_basis column says so on every row.",
-        "Distances are geodesic metres (PostGIS ST_Distance on geography).",
+        "Distances are geodesic metres (PostGIS ST_Distance on geography), "
+        "measured to the NEAREST POINT of each feature (a long railway or "
+        "canal counts by how close it comes to the centroid, not its length).",
         "Features come from OpenStreetMap (ODbL): 'nearby' means mapped "
         "within 5 km of the centroid, not a survey of the parcel frontage.",
     ],
@@ -106,7 +108,10 @@ NOTES = {
         "invented, no other year substituted, no NDVI used as a land-cover "
         "proxy.",
         "GIBS imagery is a visual reference only (see satellite_images); it "
-        "carries no NDVI/land-cover/elevation values.",
+        "carries no NDVI/land-cover/elevation values. The first download "
+        "(2026-10-15) turned out to be a near-blank tile and is retained and "
+        "labelled as such; a usable tile passing the documented quality gate "
+        "is used instead - both records are in the results.",
     ],
     6: [
         "Nodes and edges are the graph instance data in graph/knowledge_graph"

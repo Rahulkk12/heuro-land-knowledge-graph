@@ -352,8 +352,31 @@ def insert_observations(cur) -> None:
     )
 
     # --- GIBS imagery reference --------------------------------------------
+    # Quality is re-measured from the PNG at load time (never trusted blindly):
+    # a near-blank or no-data tile is kept in the table but labelled, so the
+    # first (unusable) download stays visible as evidence instead of being
+    # silently deleted or passed off as good imagery.
+    from acquire_data import image_quality, quality_usable
+
     for meta_path in sorted((RAW / "satellite").glob("gibs_*_metadata.json")):
         m = json.loads(meta_path.read_text(encoding="utf-8"))
+        png = ROOT / m["saved_to"] if m.get("saved_to") else None
+        q = None
+        if png and png.exists():
+            try:
+                q = image_quality(png.read_bytes())
+            except Exception:  # noqa: BLE001 - never fail the load on one image
+                q = None
+        if q is None:
+            status = "DOWNLOADED (file listed in metadata; quality not re-measurable)"
+        elif quality_usable(q):
+            status = (f"VERIFIED usable imagery: mean={q['mean_rgb']}, "
+                      f"stddev={q['stddev']}, nodata={q['nodata_fraction']}")
+        else:
+            status = (f"DOWNLOADED_OK_BUT_UNUSABLE - near-blank/no-data tile "
+                      f"(mean={q['mean_rgb']}, stddev={q['stddev']}, "
+                      f"nodata={q['nodata_fraction']}); retained as evidence, "
+                      f"superseded by a tile passing the quality gate")
         cur.execute(
             """INSERT INTO satellite_images (image_id, layer_identifier, observation_date, crs,
                                              bbox, image_url, file_path, access_date,
@@ -363,7 +386,7 @@ def insert_observations(cur) -> None:
             (f"GIBS_{m['layer']}_{m['observation_date']}", m["layer"], m["observation_date"],
              m["crs"], m["bbox_minLat_minLon_maxLat_maxLon"], m.get("request_url"),
              m.get("saved_to"), m.get("access_date", date.today().isoformat()),
-             m.get("acknowledgement"), "VERIFIED (image downloaded and opened successfully)"),
+             m.get("acknowledgement"), status),
         )
 
 

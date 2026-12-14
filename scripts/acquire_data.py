@@ -71,7 +71,14 @@ OVERPASS_ENDPOINTS = [
 ]
 GIBS_WMS = "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi"
 GIBS_LAYER = "MODIS_Terra_CorrectedReflectance_TrueColor"
-GIBS_DATE = "2026-10-15"   # imagery date inside the October 2026 study period
+GIBS_DATE = "2026-10-15"   # preferred imagery date (inside the study period)
+# Fallback order: the preferred date can be a near-blank cloud tile or contain
+# no-data gaps (this actually happened for 2026-10-15 and 2026-10-14), so each
+# candidate is fetched and passed through the usability gate until one qualifies.
+GIBS_DATE_CANDIDATES = [
+    "2026-10-15", "2026-10-14", "2026-10-10", "2026-10-05",
+    "2026-10-16", "2026-10-12", "2026-10-01", "2026-10-25",
+]
 GIBS_BBOX = (28.99, 77.57, 29.29, 77.87)  # minLat, minLon, maxLat, maxLon (~30 km box)
 GIBS_ACK = (
     "We acknowledge the use of imagery provided by services from NASA's Global "
@@ -90,6 +97,32 @@ def now_iso() -> str:
 def save_json(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def write_raw(path: Path, data: bytes) -> tuple[Path, str]:
+    """Write a raw artifact WITHOUT ever overwriting an existing file.
+
+    Returns (actual_path, status):
+      "written"   - file did not exist, written now
+      "kept"      - file exists with identical content, nothing written
+      "variant"   - file exists with DIFFERENT content, saved as name_1.suffix
+                    (the original is never touched - assignment rule 3)
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.exists():
+        path.write_bytes(data)
+        return path, "written"
+    if path.read_bytes() == data:
+        return path, "kept"
+    n = 1
+    while True:
+        variant = path.with_name(f"{path.stem}_{n}{path.suffix}")
+        if not variant.exists():
+            variant.write_bytes(data)
+            return variant, "variant"
+        if variant.read_bytes() == data:
+            return variant, "kept"
+        n += 1
 
 
 # --------------------------------------------------------------------------- #
@@ -122,8 +155,10 @@ def acquire_power(skip: bool) -> dict:
 
     payload = resp.json()
     out_path = out_dir / "NASA_POWER_daily_point_20261001_20261031_refetch.json"
-    save_json(out_path, payload)
-    result["saved_to"] = out_path.relative_to(ROOT).as_posix()
+    body = json.dumps(payload, indent=2, ensure_ascii=False).encode("utf-8")
+    actual, file_status = write_raw(out_path, body)
+    result["saved_to"] = actual.relative_to(ROOT).as_posix()
+    result["file_status"] = file_status  # written | kept | variant (never overwritten)
 
     # Compare parameter values with the original stored download (if present)
     if existing:
@@ -195,16 +230,50 @@ def acquire_overpass(refresh: bool) -> dict:
 # --------------------------------------------------------------------------- #
 # 3. NASA GIBS imagery (WMS GetMap)
 # --------------------------------------------------------------------------- #
+def image_quality(png_bytes: bytes) -> dict:
+    """Quality statistics for a downloaded true-color tile.
+
+    The gate below is a DERIVED heuristic (documented as such): usable imagery
+    must have (a) no no-data gaps, (b) not be a near-white blank/cloud tile,
+    (c) enough spatial variation to show terrain. It only selects a VISUAL
+    reference image - no measurement is taken from it.
+    """
+    import io
+
+    from PIL import Image, ImageStat
+
+    img = Image.open(io.BytesIO(png_bytes)).convert("RGB")
+    stat = ImageStat.Stat(img)
+    hist = img.convert("L").histogram()
+    total = sum(hist) or 1
+    return {
+        "size_px": list(img.size),
+        "mean_rgb": [round(x, 1) for x in stat.mean],
+        "stddev": round(stat.stddev[0], 1),
+        "nodata_fraction": round(sum(hist[:10]) / total, 4),   # near-black = no data
+        "bright_fraction": round(sum(hist[236:]) / total, 4),  # near-white = blank/cloud
+    }
+
+
+def quality_usable(q: dict) -> bool:
+    return (q["nodata_fraction"] < 0.01      # no swath/no-data gaps
+            and q["mean_rgb"][0] <= 160      # not a blank or washed-out tile
+            and q["stddev"] >= 8)            # has visible terrain structure
+
+
 def acquire_gibs(skip: bool) -> dict:
     out_dir = RAW / "satellite"
     out_dir.mkdir(parents=True, exist_ok=True)
     result: dict = {
         "source": "NASA GIBS (WMS 1.3.0 GetMap)",
         "layer": GIBS_LAYER,
-        "observation_date": GIBS_DATE,
+        "preferred_date": GIBS_DATE,
+        "date_candidates": GIBS_DATE_CANDIDATES,
         "bbox_minLat_minLon_maxLat_maxLon": list(GIBS_BBOX),
         "crs": "EPSG:4326",
         "purpose": "visual satellite imagery reference only (not NDVI/land-cover/elevation data)",
+        "quality_gate": "DERIVED heuristic: nodata_fraction < 0.01 AND "
+                        "mean <= 160 AND stddev >= 8 (rejects blank/cloud/no-data tiles)",
         "acknowledgement": GIBS_ACK,
         "docs": [
             "https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api",
@@ -216,52 +285,89 @@ def acquire_gibs(skip: bool) -> dict:
         return result
 
     min_lat, min_lon, max_lat, max_lon = GIBS_BBOX
-    params = {
-        "SERVICE": "WMS",
-        "REQUEST": "GetMap",
-        "VERSION": "1.3.0",
-        "LAYERS": GIBS_LAYER,
-        "CRS": "EPSG:4326",
-        # WMS 1.3.0 + EPSG:4326 uses lat,lon axis order in BBOX
-        "BBOX": f"{min_lat},{min_lon},{max_lat},{max_lon}",
-        "WIDTH": "1024",
-        "HEIGHT": "1024",
-        "FORMAT": "image/png",
-        "TIME": GIBS_DATE,
-        "STYLES": "",
-    }
-    url = GIBS_WMS
-    try:
-        resp = SESSION.get(url, params=params, timeout=120)
-    except requests.RequestException as exc:
-        result["status"] = f"FAILED: {exc}"
-        print(f"[GIBS] FAILED: {exc}", file=sys.stderr)
+    rejected: list[dict] = []
+    chosen_day = chosen_resp = chosen_q = None
+
+    for day in GIBS_DATE_CANDIDATES:
+        params = {
+            "SERVICE": "WMS",
+            "REQUEST": "GetMap",
+            "VERSION": "1.3.0",
+            "LAYERS": GIBS_LAYER,
+            "CRS": "EPSG:4326",
+            # WMS 1.3.0 + EPSG:4326 uses lat,lon axis order in BBOX
+            "BBOX": f"{min_lat},{min_lon},{max_lat},{max_lon}",
+            "WIDTH": "1024",
+            "HEIGHT": "1024",
+            "FORMAT": "image/png",
+            "TIME": day,
+            "STYLES": "",
+        }
+        try:
+            resp = SESSION.get(GIBS_WMS, params=params, timeout=120)
+        except requests.RequestException as exc:
+            rejected.append({"date": day, "reason": f"request failed: {exc}"})
+            continue
+        if resp.status_code != 200 or not resp.content.startswith(b"\x89PNG"):
+            # GIBS returns an XML ServiceException report on bad requests
+            rejected.append({
+                "date": day,
+                "reason": f"HTTP {resp.status_code}, "
+                          f"body starts with: {resp.content[:120]!r}",
+            })
+            continue
+        q = image_quality(resp.content)
+        if not quality_usable(q):
+            rejected.append({"date": day, "quality": q,
+                             "reason": "failed usability gate"})
+            print(f"[GIBS] {day} rejected (blank/no-data/hazy tile): {q}")
+            continue
+        chosen_day, chosen_resp, chosen_q = day, resp, q
+        break
+
+    result["rejected_candidates"] = rejected
+
+    if chosen_day is None:
+        result["status"] = "FAILED: no usable tile among candidates"
+        print(f"[GIBS] {result['status']}: {GIBS_DATE_CANDIDATES}", file=sys.stderr)
         return result
 
-    result["http_status"] = resp.status_code
-    result["access_date"] = date.today().isoformat()
-    result["retrieved_at"] = now_iso()
-    result["request_url"] = resp.url
-    content_type = resp.headers.get("Content-Type", "")
-    if resp.status_code != 200 or not resp.content.startswith(b"\x89PNG"):
-        # GIBS returns an XML ServiceException report on bad requests
-        result["status"] = (
-            f"FAILED: HTTP {resp.status_code}, content-type={content_type}, "
-            f"body starts with: {resp.content[:200]!r}"
-        )
-        print(f"[GIBS] {result['status']}", file=sys.stderr)
-        return result
-
-    img_path = out_dir / f"gibs_{GIBS_LAYER}_{GIBS_DATE}.png"
-    img_path.write_bytes(resp.content)
     result.update(
         status="ok",
-        saved_to=img_path.relative_to(ROOT).as_posix(),
-        content_type=content_type,
-        size_bytes=len(resp.content),
+        observation_date=chosen_day,
+        chosen_because=(
+            "first candidate date passing the usability gate"
+            if chosen_day != GIBS_DATE else "preferred date passed the gate"),
+        quality=chosen_q,
+        http_status=chosen_resp.status_code,
+        access_date=date.today().isoformat(),
+        retrieved_at=now_iso(),
+        request_url=chosen_resp.url,
+        content_type=chosen_resp.headers.get("Content-Type", ""),
+        size_bytes=len(chosen_resp.content),
     )
-    save_json(out_dir / f"gibs_{GIBS_LAYER}_{GIBS_DATE}_metadata.json", result)
-    print(f"[GIBS] image {result['size_bytes']} bytes -> {result['saved_to']}")
+
+    img_path = out_dir / f"gibs_{GIBS_LAYER}_{chosen_day}.png"
+    actual, file_status = write_raw(img_path, chosen_resp.content)
+    result["saved_to"] = actual.relative_to(ROOT).as_posix()
+    result["file_status"] = file_status  # written | kept | variant (never overwritten)
+
+    meta_path = out_dir / f"gibs_{GIBS_LAYER}_{chosen_day}_metadata.json"
+    if file_status != "kept" or not meta_path.exists():
+        actual_meta, meta_status = write_raw(
+            meta_path,
+            json.dumps(result, indent=2, ensure_ascii=False).encode("utf-8"),
+        )
+        result["metadata_file_status"] = meta_status
+        result["metadata_saved_to"] = actual_meta.relative_to(ROOT).as_posix()
+    else:
+        result["metadata_file_status"] = "kept"
+        result["metadata_saved_to"] = meta_path.relative_to(ROOT).as_posix()
+
+    print(f"[GIBS] usable tile {chosen_day} ({result['size_bytes']} bytes, "
+          f"mean={chosen_q['mean_rgb']}, stddev={chosen_q['stddev']}) "
+          f"-> {result['saved_to']} [{file_status}]; "
+          f"{len(rejected)} candidate(s) rejected")
     return result
 
 
@@ -282,7 +388,9 @@ def main() -> int:
         ],
         "note": "AppEEARS is not handled here - see scripts/acquire_appeears.py",
     }
-    out = RAW / "acquisition_report.json"
+    # The acquisition report is OUR log (regenerated every run), not a source
+    # file - it lives in data/processed/ so data/raw/ stays append-only.
+    out = ROOT / "data" / "processed" / "acquisition_report.json"
     save_json(out, report)
     print(f"\nAcquisition report -> {out.relative_to(ROOT)}")
 

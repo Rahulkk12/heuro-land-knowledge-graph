@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-15",
-  "node_count": 433,
-  "edge_count": 463,
+  "node_count": 434,
+  "edge_count": 464,
   "nodes_by_type": {
     "admin": 4,
     "climate_observation": 31,
@@ -13,7 +13,7 @@
     "railway": 29,
     "railway_station": 2,
     "road": 312,
-    "satellite_image": 1,
+    "satellite_image": 2,
     "satellite_observation": 3,
     "water": 30
   },
@@ -23,7 +23,7 @@
     "has_satellite_observation": 3,
     "located_in": 4,
     "near": 373,
-    "observed_in": 1,
+    "observed_in": 2,
     "owned_by": 16,
     "refers_to_location": 34
   },
