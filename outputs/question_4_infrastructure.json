@@ -1,0 +1,777 @@
+{
+  "question_id": "Q4",
+  "question": "What infrastructure is nearby, and at what approximate distance?",
+  "generated": "2026-12-15",
+  "generated_by": "scripts/answer_questions.py (SQL executed against PostgreSQL 16 + PostGIS; no answer hand-typed)",
+  "query_source": "sql/queries.sql",
+  "row_count_total": 76,
+  "confidence_summary": {
+    "ESTIMATED (see distance_note)": 72
+  },
+  "interpretation_notes": [
+    "The parcel has NO machine-readable polygon (BhuNaksha publishes only a rendered map image), so every distance is measured from the APPROXIMATE VILLAGE CENTROID (29.137756, 77.716220) and is an ESTIMATE - distance_basis column says so on every row.",
+    "Distances are geodesic metres (PostGIS ST_Distance on geography).",
+    "Features come from OpenStreetMap (ODbL): 'nearby' means mapped within 5 km of the centroid, not a survey of the parcel frontage."
+  ],
+  "subqueries": [
+    {
+      "block_id": "Q4",
+      "sql": "WITH centroid AS (\n    SELECT centroid AS geom FROM villages WHERE village_id = 'VL_118661'\n)\nSELECT i.asset_id,\n       i.asset_type,\n       COALESCE(NULLIF(i.name, ''), NULLIF(i.ref, ''), i.osm_id) AS label,\n       i.ref,\n       i.osm_id,\n       round(ST_Distance(c.geom::geography, i.geometry::geography)::numeric, 1)\n           AS distance_metres,\n       'village_centroid_estimate' AS distance_basis,\n       'ESTIMATED - measured from approximate village centroid, NOT from parcel boundary'\n           AS distance_note\nFROM infrastructure i, centroid c\nWHERE ST_Distance(c.geom::geography, i.geometry::geography) <= 5000\n  AND (i.name <> '' OR i.ref <> '' OR i.asset_type IN ('railway_station', 'water'))\nORDER BY i.asset_type, distance_metres",
+      "row_count": 72,
+      "rows": [
+        {
+          "asset_id": "INF_way_1470016076",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": "EDFC",
+          "osm_id": "way/1470016076",
+          "distance_metres": 903.7,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016078",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": "EDFC",
+          "osm_id": "way/1470016078",
+          "distance_metres": 903.7,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016075",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": "EDFC",
+          "osm_id": "way/1470016075",
+          "distance_metres": 903.8,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016079",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": "EDFC",
+          "osm_id": "way/1470016079",
+          "distance_metres": 928.6,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016080",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": "EDFC",
+          "osm_id": "way/1470016080",
+          "distance_metres": 930.8,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016074",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": "EDFC",
+          "osm_id": "way/1470016074",
+          "distance_metres": 945.7,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016073",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": "EDFC",
+          "osm_id": "way/1470016073",
+          "distance_metres": 947.7,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1307307560",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": "EDFC",
+          "osm_id": "way/1307307560",
+          "distance_metres": 1036.0,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016081",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": "EDFC",
+          "osm_id": "way/1470016081",
+          "distance_metres": 1083.2,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016091",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": "EDFC",
+          "osm_id": "way/1470016091",
+          "distance_metres": 1123.3,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016092",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": "EDFC",
+          "osm_id": "way/1470016092",
+          "distance_metres": 1552.9,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016072",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": "EDFC",
+          "osm_id": "way/1470016072",
+          "distance_metres": 1558.7,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1469763333",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": null,
+          "osm_id": "way/1469763333",
+          "distance_metres": 1944.0,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1469763332",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": null,
+          "osm_id": "way/1469763332",
+          "distance_metres": 1971.1,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1469763330",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": null,
+          "osm_id": "way/1469763330",
+          "distance_metres": 2053.0,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1317579099",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": "EDFC",
+          "osm_id": "way/1317579099",
+          "distance_metres": 2364.4,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1317579098",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": "EDFC",
+          "osm_id": "way/1317579098",
+          "distance_metres": 2394.9,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1469763336",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": null,
+          "osm_id": "way/1469763336",
+          "distance_metres": 2999.2,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1303842024",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": null,
+          "osm_id": "way/1303842024",
+          "distance_metres": 3056.9,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1317579101",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": "EDFC",
+          "osm_id": "way/1317579101",
+          "distance_metres": 3074.8,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1317579100",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": "EDFC",
+          "osm_id": "way/1317579100",
+          "distance_metres": 3099.4,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1469763335",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": null,
+          "osm_id": "way/1469763335",
+          "distance_metres": 3126.7,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1469763331",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": null,
+          "osm_id": "way/1469763331",
+          "distance_metres": 4061.2,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470020334",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": null,
+          "osm_id": "way/1470020334",
+          "distance_metres": 4920.0,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470020333",
+          "asset_type": "railway",
+          "label": "Eastern Dedicated Freight Corridor",
+          "ref": null,
+          "osm_id": "way/1470020333",
+          "distance_metres": 4949.3,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_node_6125521634",
+          "asset_type": "railway_station",
+          "label": "Daurala",
+          "ref": "DRLA",
+          "osm_id": "node/6125521634",
+          "distance_metres": 1743.8,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1469763340",
+          "asset_type": "railway_station",
+          "label": "New Sakoti",
+          "ref": null,
+          "osm_id": "way/1469763340",
+          "distance_metres": 3263.9,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_105776161",
+          "asset_type": "road",
+          "label": "NH-334",
+          "ref": "NH-334",
+          "osm_id": "way/105776161",
+          "distance_metres": 245.0,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_105776163",
+          "asset_type": "road",
+          "label": "NH-334",
+          "ref": "NH-334",
+          "osm_id": "way/105776163",
+          "distance_metres": 258.4,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1303842030",
+          "asset_type": "road",
+          "label": "Underpass",
+          "ref": null,
+          "osm_id": "way/1303842030",
+          "distance_metres": 1772.2,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1469851033",
+          "asset_type": "road",
+          "label": "Underpass",
+          "ref": null,
+          "osm_id": "way/1469851033",
+          "distance_metres": 1778.9,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1469851032",
+          "asset_type": "road",
+          "label": "Underpass",
+          "ref": null,
+          "osm_id": "way/1469851032",
+          "distance_metres": 1792.8,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_105776149",
+          "asset_type": "road",
+          "label": "NH-334",
+          "ref": "NH-334",
+          "osm_id": "way/105776149",
+          "distance_metres": 1875.2,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_105776126",
+          "asset_type": "road",
+          "label": "NH-334",
+          "ref": "NH-334",
+          "osm_id": "way/105776126",
+          "distance_metres": 1876.2,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1337329009",
+          "asset_type": "road",
+          "label": "MDR101W",
+          "ref": "MDR101W",
+          "osm_id": "way/1337329009",
+          "distance_metres": 1884.4,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_105776127",
+          "asset_type": "road",
+          "label": "NH-334",
+          "ref": "NH-334",
+          "osm_id": "way/105776127",
+          "distance_metres": 1894.4,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_105776147",
+          "asset_type": "road",
+          "label": "NH-334",
+          "ref": "NH-334",
+          "osm_id": "way/105776147",
+          "distance_metres": 1895.7,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_511116623",
+          "asset_type": "road",
+          "label": "Meerut Bypass",
+          "ref": "NH-334",
+          "osm_id": "way/511116623",
+          "distance_metres": 2438.8,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1337329010",
+          "asset_type": "road",
+          "label": "MDR101W",
+          "ref": "MDR101W",
+          "osm_id": "way/1337329010",
+          "distance_metres": 2816.1,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1589189980",
+          "asset_type": "road",
+          "label": "MDR101W",
+          "ref": "MDR101W",
+          "osm_id": "way/1589189980",
+          "distance_metres": 2831.0,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1589189981",
+          "asset_type": "road",
+          "label": "MDR101W",
+          "ref": "MDR101W",
+          "osm_id": "way/1589189981",
+          "distance_metres": 4508.6,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_105776160",
+          "asset_type": "road",
+          "label": "MDR101W",
+          "ref": "MDR101W",
+          "osm_id": "way/105776160",
+          "distance_metres": 4533.8,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016077",
+          "asset_type": "water",
+          "label": "way/1470016077",
+          "ref": null,
+          "osm_id": "way/1470016077",
+          "distance_metres": 848.3,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016082",
+          "asset_type": "water",
+          "label": "way/1470016082",
+          "ref": null,
+          "osm_id": "way/1470016082",
+          "distance_metres": 1085.2,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016090",
+          "asset_type": "water",
+          "label": "way/1470016090",
+          "ref": null,
+          "osm_id": "way/1470016090",
+          "distance_metres": 1236.6,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016088",
+          "asset_type": "water",
+          "label": "way/1470016088",
+          "ref": null,
+          "osm_id": "way/1470016088",
+          "distance_metres": 1241.4,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016089",
+          "asset_type": "water",
+          "label": "way/1470016089",
+          "ref": null,
+          "osm_id": "way/1470016089",
+          "distance_metres": 1256.5,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1344132601",
+          "asset_type": "water",
+          "label": "way/1344132601",
+          "ref": null,
+          "osm_id": "way/1344132601",
+          "distance_metres": 1355.0,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016095",
+          "asset_type": "water",
+          "label": "way/1470016095",
+          "ref": null,
+          "osm_id": "way/1470016095",
+          "distance_metres": 1658.0,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016093",
+          "asset_type": "water",
+          "label": "way/1470016093",
+          "ref": null,
+          "osm_id": "way/1470016093",
+          "distance_metres": 1659.8,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016094",
+          "asset_type": "water",
+          "label": "way/1470016094",
+          "ref": null,
+          "osm_id": "way/1470016094",
+          "distance_metres": 1667.9,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016096",
+          "asset_type": "water",
+          "label": "way/1470016096",
+          "ref": null,
+          "osm_id": "way/1470016096",
+          "distance_metres": 2113.1,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016098",
+          "asset_type": "water",
+          "label": "way/1470016098",
+          "ref": null,
+          "osm_id": "way/1470016098",
+          "distance_metres": 2215.3,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016097",
+          "asset_type": "water",
+          "label": "way/1470016097",
+          "ref": null,
+          "osm_id": "way/1470016097",
+          "distance_metres": 2226.5,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_relation_13679486",
+          "asset_type": "water",
+          "label": "Kali Nadi",
+          "ref": null,
+          "osm_id": "relation/13679486",
+          "distance_metres": 2766.1,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_328702919",
+          "asset_type": "water",
+          "label": "Kali Nadi",
+          "ref": null,
+          "osm_id": "way/328702919",
+          "distance_metres": 2766.1,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_987504712",
+          "asset_type": "water",
+          "label": "way/987504712",
+          "ref": null,
+          "osm_id": "way/987504712",
+          "distance_metres": 2955.6,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1344132602",
+          "asset_type": "water",
+          "label": "way/1344132602",
+          "ref": null,
+          "osm_id": "way/1344132602",
+          "distance_metres": 2959.4,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1343469043",
+          "asset_type": "water",
+          "label": "way/1343469043",
+          "ref": null,
+          "osm_id": "way/1343469043",
+          "distance_metres": 3157.5,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1343469042",
+          "asset_type": "water",
+          "label": "way/1343469042",
+          "ref": null,
+          "osm_id": "way/1343469042",
+          "distance_metres": 3169.3,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_44508628",
+          "asset_type": "water",
+          "label": "way/44508628",
+          "ref": null,
+          "osm_id": "way/44508628",
+          "distance_metres": 3289.0,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470027812",
+          "asset_type": "water",
+          "label": "way/1470027812",
+          "ref": null,
+          "osm_id": "way/1470027812",
+          "distance_metres": 3990.7,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016112",
+          "asset_type": "water",
+          "label": "way/1470016112",
+          "ref": null,
+          "osm_id": "way/1470016112",
+          "distance_metres": 4369.4,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016110",
+          "asset_type": "water",
+          "label": "way/1470016110",
+          "ref": null,
+          "osm_id": "way/1470016110",
+          "distance_metres": 4372.6,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1470016111",
+          "asset_type": "water",
+          "label": "way/1470016111",
+          "ref": null,
+          "osm_id": "way/1470016111",
+          "distance_metres": 4385.7,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1469763369",
+          "asset_type": "water",
+          "label": "way/1469763369",
+          "ref": null,
+          "osm_id": "way/1469763369",
+          "distance_metres": 4415.7,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1469763365",
+          "asset_type": "water",
+          "label": "way/1469763365",
+          "ref": null,
+          "osm_id": "way/1469763365",
+          "distance_metres": 4416.1,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1469763368",
+          "asset_type": "water",
+          "label": "way/1469763368",
+          "ref": null,
+          "osm_id": "way/1469763368",
+          "distance_metres": 4417.5,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1469763367",
+          "asset_type": "water",
+          "label": "way/1469763367",
+          "ref": null,
+          "osm_id": "way/1469763367",
+          "distance_metres": 4419.6,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1469763366",
+          "asset_type": "water",
+          "label": "way/1469763366",
+          "ref": null,
+          "osm_id": "way/1469763366",
+          "distance_metres": 4420.8,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_44509201",
+          "asset_type": "water",
+          "label": "way/44509201",
+          "ref": null,
+          "osm_id": "way/44509201",
+          "distance_metres": 4447.4,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        },
+        {
+          "asset_id": "INF_way_1353430936",
+          "asset_type": "water",
+          "label": "way/1353430936",
+          "ref": null,
+          "osm_id": "way/1353430936",
+          "distance_metres": 4541.7,
+          "distance_basis": "village_centroid_estimate",
+          "distance_note": "ESTIMATED - measured from approximate village centroid, NOT from parcel boundary"
+        }
+      ]
+    },
+    {
+      "block_id": "Q4b",
+      "sql": "WITH centroid AS (\n    SELECT centroid AS geom FROM villages WHERE village_id = 'VL_118661'\n),\nranked AS (\n    SELECT i.asset_type,\n           COALESCE(NULLIF(i.name, ''), NULLIF(i.ref, ''), i.osm_id) AS label,\n           round(ST_Distance(c.geom::geography, i.geometry::geography)::numeric, 1)\n               AS distance_metres,\n           row_number() OVER (PARTITION BY i.asset_type\n                              ORDER BY ST_Distance(c.geom::geography, i.geometry::geography))\n               AS rn\n    FROM infrastructure i, centroid c\n    WHERE ST_Distance(c.geom::geography, i.geometry::geography) <= 5000\n)\nSELECT asset_type, label, distance_metres,\n       'village_centroid_estimate' AS distance_basis\nFROM ranked\nWHERE rn = 1\nORDER BY asset_type;",
+      "row_count": 4,
+      "rows": [
+        {
+          "asset_type": "railway",
+          "label": "way/659285628",
+          "distance_metres": 612.5,
+          "distance_basis": "village_centroid_estimate"
+        },
+        {
+          "asset_type": "railway_station",
+          "label": "Daurala",
+          "distance_metres": 1743.8,
+          "distance_basis": "village_centroid_estimate"
+        },
+        {
+          "asset_type": "road",
+          "label": "NH-334",
+          "distance_metres": 245.0,
+          "distance_basis": "village_centroid_estimate"
+        },
+        {
+          "asset_type": "water",
+          "label": "way/1470016077",
+          "distance_metres": 848.3,
+          "distance_basis": "village_centroid_estimate"
+        }
+      ]
+    }
+  ],
+  "side_export": "outputs/distances_from_centroid.csv"
+}

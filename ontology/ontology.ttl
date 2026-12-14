@@ -1,0 +1,99 @@
+# ============================================================================
+# ontology.ttl - machine-readable version of ontology/ontology.md
+# Classes only (schema). Instances are in graph/knowledge_graph.json.
+# Prefixes: hk (project), geo (GeoSPARQL), prov (W3C PROV), xsd
+# ============================================================================
+@prefix hk:   <https://example.org/heuro-land-kg/> .
+@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ------------------------------------------------------------------ classes --
+hk:Ontology a owl:Ontology ;
+    rdfs:label "Heuro land knowledge graph ontology" ;
+    hk:version "1.0" .
+
+hk:State a owl:Class ; rdfs:label "Administrative state" .
+hk:District a owl:Class ; rdfs:label "Administrative district" .
+hk:Tehsil a owl:Class ; rdfs:label "Tehsil (revenue block)" .
+hk:Village a owl:Class ; rdfs:label "Revenue village" .
+hk:Parcel a owl:Class ; rdfs:label "Cadastral holding (gata)" .
+hk:Khasra a owl:Class ; rdfs:label "Khasra identifier of a parcel" .
+hk:Owner a owl:Class ; rdfs:label "Recorded co-holder (khatedar)" .
+hk:Road a owl:Class ; rdfs:label "Mapped highway" .
+hk:Railway a owl:Class ; rdfs:label "Mapped railway line" .
+hk:RailwayStation a owl:Class ; rdfs:label "Mapped railway station or halt" .
+hk:WaterBody a owl:Class ; rdfs:label "Mapped water feature" .
+hk:ClimateObservation a owl:Class ; rdfs:label "One NASA POWER day" .
+hk:SatelliteObservation a owl:Class ; rdfs:label "One AppEEARS point value" .
+hk:SatelliteImage a owl:Class ; rdfs:label "One GIBS imagery download" .
+hk:ProvenanceRecord a owl:Class ; rdfs:label "Source + transformation record" .
+hk:Location a owl:Class ; rdfs:label "Reference point for point observations" .
+hk:DataAvailability a owl:Class ;
+    rdfs:label "Transparent record of an available OR unavailable dataset" .
+
+# ---------------------------------------------------------------- properties --
+hk:code a owl:DatatypeProperty ; rdfs:label "administrative code (text)" .
+hk:name a owl:DatatypeProperty ; rdfs:label "normalized name" .
+hk:nameOriginal a owl:DatatypeProperty ; rdfs:label "original printed name" .
+hk:areaValue a owl:DatatypeProperty ; rdfs:label "area value" .
+hk:areaUnit a owl:DatatypeProperty ; rdfs:label "canonical area unit" .
+hk:khasraNo a owl:DatatypeProperty ; rdfs:label "khasra number (text)" .
+hk:khataNo a owl:DatatypeProperty ; rdfs:label "khata number (text)" .
+hk:share a owl:DatatypeProperty ; rdfs:label "ownership share as printed" .
+hk:shareAreaHa a owl:DatatypeProperty ; rdfs:label "share area in hectares" .
+hk:distanceMetres a owl:DatatypeProperty ; rdfs:label "distance in metres" .
+hk:distanceBasis a owl:DatatypeProperty ;
+    rdfs:label "how the distance was measured (always stated)" .
+hk:value a owl:DatatypeProperty ; rdfs:label "observation value" .
+hk:unit a owl:DatatypeProperty ; rdfs:label "observation unit" .
+hk:observationDate a owl:DatatypeProperty ; rdfs:label "observation date" .
+hk:confidence a owl:DatatypeProperty ;
+    rdfs:label "VERIFIED | DERIVED | ESTIMATED | UNAVAILABLE" ;
+    rdfs:range xsd:string .
+hk:sourceId a owl:DatatypeProperty ; rdfs:label "provenance source id" .
+hk:status a owl:DatatypeProperty ;
+    rdfs:label "AVAILABLE | UNAVAILABLE" .
+
+# ----------------------------------------------------------- relationships --
+hk:located_in a owl:ObjectProperty ;
+    rdfs:label "located in (contained by)" ;
+    rdfs:domain hk:Parcel, hk:Village, hk:Tehsil, hk:District ;
+    rdfs:range hk:Village, hk:Tehsil, hk:District, hk:State .
+
+hk:has_khasra a owl:ObjectProperty ;
+    rdfs:label "parcel carries khasra identifier" ;
+    rdfs:domain hk:Parcel ; rdfs:range hk:Khasra .
+
+hk:owned_by a owl:ObjectProperty ;
+    rdfs:label "recorded co-holder of the parcel" ;
+    rdfs:domain hk:Parcel ; rdfs:range hk:Owner .
+
+hk:near a owl:ObjectProperty ;
+    rdfs:label "near the reference point (ESTIMATED, centroid-based)" ;
+    rdfs:domain hk:Parcel ;
+    rdfs:range hk:Road, hk:Railway, hk:RailwayStation, hk:WaterBody .
+
+hk:has_climate_observation a owl:ObjectProperty ;
+    rdfs:domain hk:Parcel ; rdfs:range hk:ClimateObservation .
+
+hk:has_satellite_observation a owl:ObjectProperty ;
+    rdfs:domain hk:Parcel ; rdfs:range hk:SatelliteObservation .
+
+hk:observed_in a owl:ObjectProperty ;
+    rdfs:label "appears in this satellite image (imagery, not measurement)" ;
+    rdfs:domain hk:Parcel ; rdfs:range hk:SatelliteImage .
+
+hk:has_provenance a owl:ObjectProperty ;
+    rdfs:domain owl:Thing ; rdfs:range hk:ProvenanceRecord .
+
+hk:refers_to_location a owl:ObjectProperty ;
+    rdfs:domain hk:ClimateObservation, hk:SatelliteObservation ;
+    rdfs:range hk:Location .
+
+# NOTE: there is intentionally NO hk:has_land_cover_observation property in
+# use - the MCD12Q1 request returned no observation. The absence is an
+# instance of hk:DataAvailability with hk:status "UNAVAILABLE".

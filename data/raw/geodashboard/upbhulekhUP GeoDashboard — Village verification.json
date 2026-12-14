@@ -1,0 +1,57 @@
+{
+  "record_type": "village_digitization_status",
+  "administrative_selection": {
+    "state": {
+      "name": "Uttar Pradesh",
+      "code": "09"
+    },
+    "district": {
+      "name": "Meerut",
+      "name_script": "मेरठ",
+      "code": "138"
+    },
+    "tehsil": {
+      "name": "Sardhana",
+      "name_script": "सरधना",
+      "code": "00732"
+    }
+  },
+  "village": {
+    "name": "Mataur",
+    "name_script": "मटौर",
+    "village_code": "118661",
+    "dashboard_row_number": 96
+  },
+  "dashboard_metrics": {
+    "revenue_village": 1,
+    "village_khatauni": 1,
+    "scannable_village": 1,
+    "scanned_village": 1,
+    "verified_village": 1,
+    "linked_village_bhunaksha": 1,
+    "geo_reference_village": 1,
+    "remaining_village": 0,
+    "scannable_mapsheet": 1,
+    "scanned_mapsheet": 1,
+    "verified_mapsheet": 1,
+    "linked_mapsheet_bhunaksha": 1,
+    "geo_reference_mapsheet": 1,
+    "remaining_mapsheet": 0
+  },
+  "metric_interpretation": {
+    "value_handling": "Values are transcribed as displayed in the dashboard. They are retained as numeric values; their units or detailed business meaning are not inferred.",
+    "scope": "Village-level and mapsheet-level dashboard indicators for Mataur, not parcel-level attributes for Khasra 798."
+  },
+  "provenance": {
+    "source_name": "UP Bhulekh GeoDashboard",
+    "source_url": "https://upbhulekh.gov.in/GeoDashboard/public_report?distCode=138&tehsilCode=00732",
+    "access_date": "2026-12-14",
+    "acquisition_method": "Manually transcribed from screenshots of the official dashboard supplied by the user.",
+    "evidence": "User-provided screenshots showing the selected State, District and Tehsil and the Mataur row (row 96)."
+  },
+  "limitations": [
+    "This record verifies the village-level dashboard row and the displayed digitization/linkage indicators only.",
+    "It does not contain the owner name, Khata number, recorded area, or cadastral polygon for Khasra 798.",
+    "The dashboard values are recorded exactly as displayed; no additional interpretation has been applied."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "ebe29700-0033-48f6-879f-613c6627763a",
+  "task_name": "Mataur_NDVI_October_2026",
+  "sample_name_present": true,
+  "sample_id": "MATAUR001",
+  "coordinate_check": {
+    "latitude": 29.137756,
+    "longitude": 77.71622,
+    "matches_mataur_centroid": true,
+    "known_incorrect_point_rejected": "21.882 / -111.764 is NOT present in this request"
+  },
+  "date_range": [
+    "10-01-2026",
+    "10-31-2026"
+  ],
+  "layers_selected": [
+    "MCD12Q1.061.LC_Type1",
+    "MOD13Q1.061._250m_16_days_NDVI",
+    "SRTMGL1_NC.003.SRTMGL1_DEM"
+  ],
+  "selected_layers_not_empty": true,
+  "status_snapshot_in_saved_request": "processing",
+  "completion_evidence": "results CSVs + granule list present in the downloaded bundle (the saved request.json snapshot was taken while status=processing)",
+  "confidence_status": "VERIFIED"
+}

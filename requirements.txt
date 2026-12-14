@@ -1,0 +1,13 @@
+# Core pipeline dependencies (Python 3.13)
+pandas>=2.2            # tabular normalization
+requests>=2.32         # API acquisition (NASA POWER, Overpass, GIBS, AppEEARS)
+networkx>=3.6          # knowledge graph construction
+matplotlib>=3.11       # graph + imagery rendering
+psycopg2-binary>=2.9   # PostgreSQL/PostGIS database driver
+PyMuPDF>=1.24          # PDF inspection (page count / scanned-image detection) in inspect_files.py
+pytest>=8.3            # validation test suite
+
+# NOTE: GeoPandas / Shapely are intentionally NOT used.
+# Spatial validation and distance calculations are performed by PostGIS
+# (true geodesic distances via geography type), which avoids duplicating
+# geometry logic in Python. See README section "Technical stack".

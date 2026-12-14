@@ -1,0 +1,4 @@
+﻿observation_id,location_id,product_id,layer_name,observation_date,observation_period,ndvi,ndvi_scale_note,land_cover_class,elevation_m,quality_value,quality_description,source_id,confidence_status
+SAT_MOD13Q1_20260930,LOC_MATAUR_CENTROID,MOD13Q1.061,250m_16_days_NDVI,2026-09-30,16-day MODIS composite starting on the listed date,0.7171,AppEEARS delivers the scaled (already divided by 10000) value,,,2116.0,VI produced with good quality,SRC_APPEEARS_MOD13Q1,VERIFIED
+SAT_MOD13Q1_20261016,LOC_MATAUR_CENTROID,MOD13Q1.061,250m_16_days_NDVI,2026-10-16,16-day MODIS composite starting on the listed date,0.643,AppEEARS delivers the scaled (already divided by 10000) value,,,2116.0,VI produced with good quality,SRC_APPEEARS_MOD13Q1,VERIFIED
+SAT_SRTMGL1_20000211,LOC_MATAUR_CENTROID,SRTMGL1_NC.003,SRTMGL1_DEM,2000-02-11,static DEM (SRTM acquisition epoch),,,,230.0,202.0,SRTM swath count (non-voided swaths) Actual=2,SRC_APPEEARS_SRTMGL1,VERIFIED

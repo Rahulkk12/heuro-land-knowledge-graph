@@ -1,0 +1,326 @@
+{
+  "generated": "2026-12-15",
+  "raw_root": "G:\\heuro-land-knowledge-graph\\data\\raw",
+  "files": [
+    {
+      "file": "data/raw/acquisition_report.json",
+      "format": "JSON",
+      "size_bytes": 2814,
+      "sha256": "bcdf328c487da263b3ef65cc45d6d5ba31d2648563b301f7ee3e67a0ce513a65",
+      "json_valid": true,
+      "geojson_type": null,
+      "feature_count": 0,
+      "generator": null,
+      "copyright": null,
+      "timestamp": null,
+      "geometry_types": {},
+      "empty_geometries": [],
+      "out_of_range_coordinates": [],
+      "notable_tags": {}
+    },
+    {
+      "file": "data/raw/appeears/ebe29700-0033-48f6-879f-613c6627763a.zip",
+      "format": "ZIP",
+      "size_bytes": 24142,
+      "sha256": "71d6b48e36de246d71c66e174e5e051958e91c0721e21e40eda99659467394e4",
+      "inspected": false
+    },
+    {
+      "file": "data/raw/appeears/Mataur_NDVI_October_2026/Mataur-NDVI-October-2026-granule-list.txt",
+      "format": "TXT",
+      "size_bytes": 569,
+      "sha256": "42f964cd1ff31558f8d0a0339d81b1b5f8833389bf24c3a8b38cf9b52144e0d0",
+      "inspected": false
+    },
+    {
+      "file": "data/raw/appeears/Mataur_NDVI_October_2026/Mataur-NDVI-October-2026-MCD12Q1-061-metadata.xml",
+      "format": "XML",
+      "size_bytes": 16837,
+      "sha256": "14387b455bd5fe0b7a8857fb4eab9297543593e95e50e8f5d521812ebcba1533",
+      "inspected": false
+    },
+    {
+      "file": "data/raw/appeears/Mataur_NDVI_October_2026/Mataur-NDVI-October-2026-MOD13Q1-061-metadata.xml",
+      "format": "XML",
+      "size_bytes": 16829,
+      "sha256": "3d1afdcb954ced242cd52b4e44f1b04c9f761b1ff830b8acfa3a4569d026f88f",
+      "inspected": false
+    },
+    {
+      "file": "data/raw/appeears/Mataur_NDVI_October_2026/Mataur-NDVI-October-2026-MOD13Q1-061-results.csv",
+      "format": "CSV",
+      "size_bytes": 1759,
+      "sha256": "d8f27daf073fe45a4b35748a9b9955a0e4b32c53d52e48917be521032fe8eb2c",
+      "inspected": false
+    },
+    {
+      "file": "data/raw/appeears/Mataur_NDVI_October_2026/Mataur-NDVI-October-2026-request.json",
+      "format": "JSON",
+      "size_bytes": 1028,
+      "sha256": "a791fc3d56c4099bb2fc47f05df4fdb7f7653b54da5d560cd5c1cbda2e10afe9",
+      "json_valid": true,
+      "geojson_type": null,
+      "feature_count": 0,
+      "generator": null,
+      "copyright": null,
+      "timestamp": null,
+      "geometry_types": {},
+      "empty_geometries": [],
+      "out_of_range_coordinates": [],
+      "notable_tags": {}
+    },
+    {
+      "file": "data/raw/appeears/Mataur_NDVI_October_2026/Mataur-NDVI-October-2026-SRTMGL1-NC-003-metadata.xml",
+      "format": "XML",
+      "size_bytes": 16849,
+      "sha256": "ce2a31814cb0265c83a26e07ee0c991a1823ed32bf73b7e9f98d7d6f5a10dacf",
+      "inspected": false
+    },
+    {
+      "file": "data/raw/appeears/Mataur_NDVI_October_2026/Mataur-NDVI-October-2026-SRTMGL1-NC-003-results.csv",
+      "format": "CSV",
+      "size_bytes": 333,
+      "sha256": "4e05f16abec76392ac2313e95a05d0624c4e7f14c504c009c4d423e1ae952e50",
+      "inspected": false
+    },
+    {
+      "file": "data/raw/appeears/Mataur_NDVI_October_2026/README.md",
+      "format": "MD",
+      "size_bytes": 31224,
+      "sha256": "62e92b820da9f575e419766e07d29f68ec1bf986f90c82df33da3d2dcec284da",
+      "inspected": false
+    },
+    {
+      "file": "data/raw/bhulekh/UP Bhulekh 798.pdf",
+      "format": "PDF",
+      "size_bytes": 2111837,
+      "sha256": "ce3d4f232308e4ef6a65b3390757e1009b2b4081936d46ad4c8eb1f5e53967f0",
+      "pdf_valid": true,
+      "page_count": 4,
+      "pages": [
+        {
+          "page": 1,
+          "text_chars": 0,
+          "has_text_layer": false,
+          "kind": "scanned-image"
+        },
+        {
+          "page": 2,
+          "text_chars": 0,
+          "has_text_layer": false,
+          "kind": "scanned-image"
+        },
+        {
+          "page": 3,
+          "text_chars": 0,
+          "has_text_layer": false,
+          "kind": "scanned-image"
+        },
+        {
+          "page": 4,
+          "text_chars": 0,
+          "has_text_layer": false,
+          "kind": "scanned-image"
+        }
+      ],
+      "image_only": true,
+      "note": "Scanned/image-only PDF: content must be extracted by visual reading or OCR, not by text extraction."
+    },
+    {
+      "file": "data/raw/bhunaksha/UP BhuNaksha  Land boundaries 798.pdf",
+      "format": "PDF",
+      "size_bytes": 854401,
+      "sha256": "1c16025348da4bfe28ac54f682dbd0a197b920e826c8b0105488be2b11fe47b1",
+      "pdf_valid": true,
+      "page_count": 3,
+      "pages": [
+        {
+          "page": 1,
+          "text_chars": 0,
+          "has_text_layer": false,
+          "kind": "scanned-image"
+        },
+        {
+          "page": 2,
+          "text_chars": 0,
+          "has_text_layer": false,
+          "kind": "scanned-image"
+        },
+        {
+          "page": 3,
+          "text_chars": 0,
+          "has_text_layer": false,
+          "kind": "scanned-image"
+        }
+      ],
+      "image_only": true,
+      "note": "Scanned/image-only PDF: content must be extracted by visual reading or OCR, not by text extraction."
+    },
+    {
+      "file": "data/raw/geodashboard/upbhulekhUP GeoDashboard — Village verification.json",
+      "format": "JSON",
+      "size_bytes": 2087,
+      "sha256": "067aa7e812eaf8eed080d682b232eb567ed707519fd6d78d008d56622ba8d25f",
+      "json_valid": true,
+      "record_type": "village_digitization_status",
+      "village_code": "118661",
+      "village_code_matches_assignment": true,
+      "dashboard_metric_count": 14,
+      "has_provenance": true,
+      "limitations_documented": true
+    },
+    {
+      "file": "data/raw/nasa_power/NASA POWER — Climate data.json",
+      "format": "JSON",
+      "size_bytes": 3456,
+      "sha256": "1f5d5f2d111de59ec8bff122c1ce3c1991dfe379b9c4bb82c64211629630e7dd",
+      "json_valid": true,
+      "api_version": "v2.10.5",
+      "sources": [
+        "MERRA2",
+        "FLASHFLUX"
+      ],
+      "declared_fill_value": -999.0,
+      "period": [
+        "20261001",
+        "20261031"
+      ],
+      "coordinates": [
+        77.716,
+        29.138,
+        224.14
+      ],
+      "expected_days": 31,
+      "parameters": {
+        "T2M": {
+          "n_values": 31,
+          "missing_dates": [],
+          "sentinel_-999_dates": [],
+          "null_dates": [],
+          "min": 20.91,
+          "max": 25.79,
+          "units": "C"
+        },
+        "PRECTOTCORR": {
+          "n_values": 31,
+          "missing_dates": [],
+          "sentinel_-999_dates": [],
+          "null_dates": [],
+          "min": 0.0,
+          "max": 28.33,
+          "units": "mm/day"
+        },
+        "ALLSKY_SFC_SW_DWN": {
+          "n_values": 31,
+          "missing_dates": [],
+          "sentinel_-999_dates": [],
+          "null_dates": [],
+          "min": 2.91,
+          "max": 19.67,
+          "units": "MJ/m^2/day"
+        }
+      },
+      "all_31_days_present": true,
+      "sentinels_found": false
+    },
+    {
+      "file": "data/raw/nasa_power/NASA_POWER_daily_point_20261001_20261031_refetch.json",
+      "format": "JSON",
+      "size_bytes": 3602,
+      "sha256": "1e83c30ae222bf01bb33b79b7b3cdf869f96d804e6969b71b65c1f685677874c",
+      "json_valid": true,
+      "geojson_type": "Feature",
+      "feature_count": 1,
+      "generator": null,
+      "copyright": null,
+      "timestamp": null,
+      "geometry_types": {
+        "Point": 1
+      },
+      "empty_geometries": [],
+      "out_of_range_coordinates": [],
+      "bbox": [
+        77.716,
+        29.138,
+        77.716,
+        29.138
+      ],
+      "notable_tags": {}
+    },
+    {
+      "file": "data/raw/openstreetmap/export.geojson",
+      "format": "GEOJSON",
+      "size_bytes": 961727,
+      "sha256": "cd40dad6657a5d092e40812ad405b909aabc3356c5000d7c3605474e97b75f8c",
+      "json_valid": true,
+      "geojson_type": "FeatureCollection",
+      "feature_count": 373,
+      "generator": "overpass-turbo",
+      "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+      "timestamp": "2026-12-14T17:37:36Z",
+      "geometry_types": {
+        "LineString": 370,
+        "Polygon": 2,
+        "Point": 1
+      },
+      "empty_geometries": [],
+      "out_of_range_coordinates": [],
+      "bbox": [
+        77.626997,
+        27.0109097,
+        79.9896378,
+        29.2944738
+      ],
+      "notable_tags": {
+        "highway=residential": 118,
+        "highway=unclassified": 62,
+        "highway=track": 33,
+        "highway=tertiary": 31,
+        "railway=rail": 28,
+        "highway=service": 28,
+        "name=Eastern Dedicated Freight Corridor": 25,
+        "ref=EDFC": 16,
+        "waterway=drain": 14,
+        "highway=trunk_link": 12,
+        "waterway=ditch": 10,
+        "highway=trunk": 7,
+        "ref=NH334": 7,
+        "highway=secondary": 5,
+        "ref=MDR101W": 5,
+        "highway=footway": 5,
+        "highway=cycleway": 5,
+        "name=Underpass": 3,
+        "highway=steps": 3,
+        "waterway=river": 2,
+        "name=Kali Nadi": 2,
+        "railway=station": 2,
+        "waterway=stream": 2,
+        "highway=construction": 2,
+        "natural=water": 1
+      }
+    },
+    {
+      "file": "data/raw/satellite/gibs_MODIS_Terra_CorrectedReflectance_TrueColor_2026-10-15.png",
+      "format": "PNG",
+      "size_bytes": 48972,
+      "sha256": "cfbacd7ed9827a8d516af992f435c12e8bfdee9a1a6bd2115d634014277572d5",
+      "inspected": false
+    },
+    {
+      "file": "data/raw/satellite/gibs_MODIS_Terra_CorrectedReflectance_TrueColor_2026-10-15_metadata.json",
+      "format": "JSON",
+      "size_bytes": 1295,
+      "sha256": "7d915e5f4f00b2a76196b6aad4b18a21f2c104cbd310ace6181ea25e7274dc82",
+      "json_valid": true,
+      "geojson_type": null,
+      "feature_count": 0,
+      "generator": null,
+      "copyright": null,
+      "timestamp": null,
+      "geometry_types": {},
+      "empty_geometries": [],
+      "out_of_range_coordinates": [],
+      "notable_tags": {}
+    }
+  ]
+}

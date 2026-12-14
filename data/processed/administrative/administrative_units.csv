@@ -1,0 +1,5 @@
+﻿unit_type,unit_id,name_original,name_normalized,code,parent_id
+state,ST_09,उत्तर प्रदेश,Uttar Pradesh,09,
+district,DT_138,मेरठ,Meerut,138,ST_09
+tehsil,TH_00732,सरधना,Sardhana,00732,DT_138
+village,VL_118661,मटौर,Mataur,118661,TH_00732

@@ -1,0 +1,32 @@
+{
+  "dataset": "land_cover",
+  "source": "NASA AppEEARS",
+  "product_id": "MCD12Q1.061",
+  "layer": "LC_Type1",
+  "requested_period": {
+    "start_date": "2026-10-01",
+    "end_date": "2026-10-31"
+  },
+  "location": {
+    "name": "Mataur",
+    "latitude": 29.137756,
+    "longitude": 77.71622,
+    "location_type": "village_centroid"
+  },
+  "request_metadata_available": true,
+  "results_csv_available": false,
+  "granule_available": false,
+  "observation_available": false,
+  "status": "UNAVAILABLE",
+  "reason": "No LC_Type1 results CSV or MCD12Q1 granule was present in the AppEEARS download bundle for the requested period.",
+  "normalization": {
+    "land_cover_class": null,
+    "missing_value_reason": "No observation returned"
+  },
+  "data_integrity": {
+    "fabricated_values": false,
+    "original_metadata_preserved": true
+  },
+  "notes": "MCD12Q1 is an annual land-cover product. The requested October 2026 window did not produce an available observation in the inspected download bundle. A separate request for the latest available annual observation may be attempted with scripts/acquire_appeears.py --mcd12q1; its actual year must be verified and explicitly labelled, and it must not replace or misrepresent this result.",
+  "confidence_status": "UNAVAILABLE"
+}

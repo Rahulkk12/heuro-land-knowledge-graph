@@ -1,0 +1,31 @@
+{
+  "village_code": "118661",
+  "village_code_matches_assignment": true,
+  "dashboard_metrics": {
+    "revenue_village": 1,
+    "village_khatauni": 1,
+    "scannable_village": 1,
+    "scanned_village": 1,
+    "verified_village": 1,
+    "linked_village_bhunaksha": 1,
+    "geo_reference_village": 1,
+    "remaining_village": 0,
+    "scannable_mapsheet": 1,
+    "scanned_mapsheet": 1,
+    "verified_mapsheet": 1,
+    "linked_mapsheet_bhunaksha": 1,
+    "geo_reference_mapsheet": 1,
+    "remaining_mapsheet": 0
+  },
+  "metrics_match_assignment_table": true,
+  "mismatches": null,
+  "interpretation": "Displayed dashboard count/status values - NOT boolean fields (as instructed by the assignment).",
+  "source": {
+    "source_name": "UP Bhulekh GeoDashboard",
+    "source_url": "https://upbhulekh.gov.in/GeoDashboard/public_report?distCode=138&tehsilCode=00732",
+    "access_date": "2026-12-14",
+    "acquisition_method": "Manually transcribed from screenshots of the official dashboard supplied by the user.",
+    "evidence": "User-provided screenshots showing the selected State, District and Tehsil and the Mataur row (row 96)."
+  },
+  "confidence_status": "VERIFIED against assignment table"
+}

@@ -1,0 +1,17 @@
+﻿owner_id,owner_name_original,owner_name_normalized,owner_name_script,title,is_minor,age_years,guardian_or_relation_original,residence_original,owner_type,source_id,confidence_status
+O_118661_01,अंकित चौहान,अंकित चौहान,Devanagari,,false,,ब्रजभूषण,नि.ग्राम,recorded_co_holder,SRC_BHULEKH_798,VERIFIED
+O_118661_02,अजीत सिंह,अजीत सिंह,Devanagari,,false,,सरदार सिंह,नि.ग्राम,recorded_co_holder,SRC_BHULEKH_798,VERIFIED
+O_118661_03,अवंतिका नाबालिक आयु 8 वर्ष,अवंतिका,Devanagari,,true,8,संदीप चौहान सं0 श्रीमती अनुराधा चौहान माता स्वयं,मटौर,recorded_co_holder,SRC_BHULEKH_798,VERIFIED
+O_118661_04,चौहल सिंह,चौहल सिंह,Devanagari,,false,,चरन सिंह,ग्रामवासी,recorded_co_holder,SRC_BHULEKH_798,VERIFIED
+O_118661_05,जबर सिंह,जबर सिंह,Devanagari,,false,,राजेन्द्रपाल,ग्रामवासी,recorded_co_holder,SRC_BHULEKH_798,VERIFIED
+O_118661_06,दीपाक्षी चौहान,दीपाक्षी चौहान,Devanagari,,false,,पूर्वी ब्रजभूषण,नि.ग्राम,recorded_co_holder,SRC_BHULEKH_798,VERIFIED
+O_118661_07,पूर्वेन्द्र,पूर्वेन्द्र,Devanagari,,false,,राजेन्द्रपाल,ग्रामवासी,recorded_co_holder,SRC_BHULEKH_798,VERIFIED
+O_118661_08,भूप सिंह,भूप सिंह,Devanagari,,false,,सलेखचन्द,ग्रामवासी,recorded_co_holder,SRC_BHULEKH_798,VERIFIED
+O_118661_09,रण सिंह,रण सिंह,Devanagari,,false,,सलेखचन्द,ग्रामवासी,recorded_co_holder,SRC_BHULEKH_798,VERIFIED
+O_118661_10,राजीव कुमार,राजीव कुमार,Devanagari,,false,,सरदार सिंह,नि.ग्राम,recorded_co_holder,SRC_BHULEKH_798,VERIFIED
+O_118661_11,वीरेन्द्र कुमार चौहान,वीरेन्द्र कुमार चौहान,Devanagari,,false,,सुखबीरसिंह,नि.ग्राम,recorded_co_holder,SRC_BHULEKH_798,VERIFIED
+O_118661_12,वेदान्त नाबालिक आयु 5 वर्ष,वेदान्त,Devanagari,,true,5,संदीप चौहान सं0 श्रीमती अनुराधा चौहान माता स्वयं,मटौर,recorded_co_holder,SRC_BHULEKH_798,VERIFIED
+O_118661_13,श्रीमती अनुराधा चौहान,अनुराधा चौहान,Devanagari,श्रीमती,false,,संदीप चौहान,मटौर,recorded_co_holder,SRC_BHULEKH_798,VERIFIED
+O_118661_14,श्रीमती ब्रजबाला,ब्रजबाला,Devanagari,श्रीमती,false,,ब्रजभूषण,नि.ग्राम,recorded_co_holder,SRC_BHULEKH_798,VERIFIED
+O_118661_15,श्रीमती शान्ति देवी,शान्ति देवी,Devanagari,श्रीमती,false,,सरदार सिंह,नि.ग्राम,recorded_co_holder,SRC_BHULEKH_798,VERIFIED
+O_118661_16,संजीव चौहान,संजीव चौहान,Devanagari,,false,,धर्मपाल,मटौर,recorded_co_holder,SRC_BHULEKH_798,VERIFIED

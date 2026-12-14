@@ -1,0 +1,35 @@
+{
+  "generated": "2026-12-15",
+  "node_count": 433,
+  "edge_count": 463,
+  "nodes_by_type": {
+    "admin": 4,
+    "climate_observation": 31,
+    "data_availability": 2,
+    "khasra": 1,
+    "location": 1,
+    "owner": 16,
+    "parcel": 1,
+    "railway": 29,
+    "railway_station": 2,
+    "road": 312,
+    "satellite_image": 1,
+    "satellite_observation": 3,
+    "water": 30
+  },
+  "edges_by_relationship": {
+    "has_climate_observation": 31,
+    "has_khasra": 1,
+    "has_satellite_observation": 3,
+    "located_in": 4,
+    "near": 373,
+    "observed_in": 1,
+    "owned_by": 16,
+    "refers_to_location": 34
+  },
+  "unavailable_records": [
+    "AVAIL_MCD12Q1_LC_TYPE1",
+    "AVAIL_PARCEL_POLYGON"
+  ],
+  "note": "DataAvailability nodes have NO observation edge by design."
+}

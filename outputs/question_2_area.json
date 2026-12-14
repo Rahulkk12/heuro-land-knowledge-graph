@@ -1,0 +1,36 @@
+{
+  "question_id": "Q2",
+  "question": "What is the parcel's recorded area and normalized unit?",
+  "generated": "2026-12-15",
+  "generated_by": "scripts/answer_questions.py (SQL executed against PostgreSQL 16 + PostGIS; no answer hand-typed)",
+  "query_source": "sql/queries.sql",
+  "row_count_total": 1,
+  "confidence_summary": {
+    "VERIFIED": 1
+  },
+  "interpretation_notes": [
+    "Parcel area = 0.025000 ha (250.0 m2), printed identically in the Khatauni and the BhuNaksha plot report - two independent sources.",
+    "The village area 489.94 ha is shown ONLY as a labelled contrast and is never used as the parcel area.",
+    "No bigha conversion is applied: local bigha definitions vary and none is documented for this village."
+  ],
+  "subqueries": [
+    {
+      "block_id": "Q2",
+      "sql": "SELECT p.parcel_id,\n       p.khasra_no,\n       p.original_area_value,\n       p.original_area_unit,\n       p.area_value  AS area_hectares,\n       p.area_m2,\n       p.area_unit   AS canonical_unit,\n       v.recorded_area_hectares AS village_area_hectares_labelled_not_parcel,\n       p.confidence_status\nFROM parcels p\nJOIN villages v ON v.village_id = p.village_id\nWHERE p.khasra_no = '798'\n  AND p.village_id = 'VL_118661';",
+      "row_count": 1,
+      "rows": [
+        {
+          "parcel_id": "P_118661_798",
+          "khasra_no": "798",
+          "original_area_value": 0.025,
+          "original_area_unit": "हे० (hectare)",
+          "area_hectares": 0.025,
+          "area_m2": 250.0,
+          "canonical_unit": "hectare",
+          "village_area_hectares_labelled_not_parcel": 489.94,
+          "confidence_status": "VERIFIED"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+﻿parcel_id,khasra_no,khata_no,gata_unique_code,village_id,area_value,area_unit,area_m2,original_area_value,original_area_unit,revenue_rupees,geometry,geometry_status,source_id,confidence_status
+P_118661_798,798,00155,11866107980000012,VL_118661,0.025,hectare,250.0,0.025,हे० (hectare),0.64,,UNAVAILABLE (no machine-readable polygon published),SRC_BHULEKH_798,VERIFIED

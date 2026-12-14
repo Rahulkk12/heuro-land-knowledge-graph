@@ -1,0 +1,4 @@
+https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MOD13Q1.061/MOD13Q1.A2026273.h24v06.061.2026289235029/MOD13Q1.A2026273.h24v06.061.2026289235029.hdf
+https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/MOD13Q1.061/MOD13Q1.A2026289.h24v06.061.2026307130356/MOD13Q1.A2026289.h24v06.061.2026307130356.hdf
+https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/SRTMGL1_NC.003/N29E077.SRTMGL1_NC/N29E077.SRTMGL1_NC.nc
+https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-protected/SRTMGL1_NUMNC.003/N29E077.SRTMGL1_NUMNC/N29E077.SRTMGL1_NUMNC.nc

@@ -1,0 +1,141 @@
+{
+  "_comment": "MANUAL TRANSCRIPTION of the two official printout PDFs (they are image-only, no text layer). This file records ONLY what is visibly printed in the source documents. It is an intermediate artifact: normalize_data.py converts it into clean CSV/JSON outputs. Nothing here is inferred or invented.",
+  "extraction": {
+    "method": "Visual transcription by the analyst from rendered PDF pages (2.5x raster), double-checked against the second independent source (BhuNaksha plot report) for khata number, area and owner list",
+    "transcribed_on": "2026-12-14",
+    "sources": [
+      {
+        "source_id": "SRC_BHULEKH_798",
+        "file": "data/raw/bhulekh/UP Bhulekh 798.pdf",
+        "document_title": "उद्धरण खतौनी (अप्रमाणित प्रति) / Extract Khatauni (uncertified copy)",
+        "printed_at": "14/December/2026 07:37:18 PM",
+        "pages": 4,
+        "official_url": "https://upbhulekh.gov.in/"
+      },
+      {
+        "source_id": "SRC_BHUNAKSHA_798",
+        "file": "data/raw/bhunaksha/UP BhuNaksha  Land boundaries 798.pdf",
+        "document_title": "Bhunaksha plot report (map + owner details + orders)",
+        "printed_at": "14/December/2026 09:55:58 PM IST",
+        "pages": 3,
+        "official_url": "https://upbhunaksha.gov.in/plotreport/13800732118661/798"
+      }
+    ],
+    "confidence": "VERIFIED (both sources agree on khata 00155, area 0.025000 ha and the 16-owner list)"
+  },
+
+  "administrative_header": {
+    "district": {"name": "मेरठ", "code": "138"},
+    "tehsil": {"name": "सरधना", "code": "00732"},
+    "village": {"name": "मटौर", "code": "118661"},
+    "crop_year": "01 जुलाई 2026 से 30 जून, 2027 (1429-1434)",
+    "khata_no": "00155",
+    "class": "श्रेणी 1-क / भूमि जो संक्रमणीय भूमिधारों के अधिकार में हो"
+  },
+
+  "parcel_row": {
+    "khasra_gata_no": "798",
+    "gata_unique_code": "11866107980000012",
+    "gata_total_area_hectares_printed": 0.025000,
+    "area_unit_printed": "हे० (hectare)",
+    "revenue_paid_rupees": 0.64,
+    "mutation_basis_col3": [
+      "1) ऑनलाइन उत्तराधिकार / 20211113800732002852 / 18-11-2021 / वरासत",
+      "2) अन्य / RK-518/30-7-25 / 30-07-2025 / दुरस्ती (संशोधन से)"
+    ],
+    "mutation_year_col4": "1391फ"
+  },
+
+  "owners": [
+    {"sl": 1,  "name": "अंकित चौहान",                 "guardian": "ब्रजभूषण",                  "residence": "नि.ग्राम",   "share": "4/250",   "area_ha": 0.000400},
+    {"sl": 2,  "name": "अजीत सिंह",                   "guardian": "सरदार सिंह",                "residence": "नि.ग्राम",   "share": "21/250",  "area_ha": 0.002100},
+    {"sl": 3,  "name": "अवंतिका नाबालिक आयु 8 वर्ष",   "guardian": "संदीप चौहान सं0 श्रीमती अनुराधा चौहान माता स्वयं", "residence": "मटौर", "share": "2/250", "area_ha": 0.000200},
+    {"sl": 4,  "name": "चौहल सिंह",                   "guardian": "चरन सिंह",                  "residence": "ग्रामवासी",  "share": "42/250",  "area_ha": 0.004200},
+    {"sl": 5,  "name": "जबर सिंह",                    "guardian": "राजेन्द्रपाल",              "residence": "ग्रामवासी",  "share": "21/250",  "area_ha": 0.002100},
+    {"sl": 6,  "name": "दीपाक्षी चौहान",              "guardian": "पूर्वी ब्रजभूषण",           "residence": "नि.ग्राम",   "share": "3/250",   "area_ha": 0.000300},
+    {"sl": 7,  "name": "पूर्वेन्द्र",                 "guardian": "राजेन्द्रपाल",              "residence": "ग्रामवासी",  "share": "20/250",  "area_ha": 0.002000},
+    {"sl": 8,  "name": "भूप सिंह",                    "guardian": "सलेखचन्द",                  "residence": "ग्रामवासी",  "share": "10/250",  "area_ha": 0.001000},
+    {"sl": 9,  "name": "रण सिंह",                     "guardian": "सलेखचन्द",                  "residence": "ग्रामवासी",  "share": "10/250",  "area_ha": 0.001000},
+    {"sl": 10, "name": "राजीव कुमार",                 "guardian": "सरदार सिंह",                "residence": "नि.ग्राम",   "share": "21/250",  "area_ha": 0.002100},
+    {"sl": 11, "name": "वीरेन्द्र कुमार चौहान",       "guardian": "सुखबीरसिंह",                "residence": "नि.ग्राम",   "share": "62/250",  "area_ha": 0.006200},
+    {"sl": 12, "name": "वेदान्त नाबालिक आयु 5 वर्ष",   "guardian": "संदीप चौहान सं0 श्रीमती अनुराधा चौहान माता स्वयं", "residence": "मटौर", "share": "2/250", "area_ha": 0.000200},
+    {"sl": 13, "name": "श्रीमती अनुराधा चौहान",       "guardian": "संदीप चौहान",               "residence": "मटौर",      "share": "2/250",   "area_ha": 0.000200},
+    {"sl": 14, "name": "श्रीमती ब्रजबाला",            "guardian": "ब्रजभूषण",                  "residence": "नि.ग्राम",   "share": "4/250",   "area_ha": 0.000400},
+    {"sl": 15, "name": "श्रीमती शान्ति देवी",         "guardian": "सरदार सिंह",                "residence": "नि.ग्राम",   "share": "21/250",  "area_ha": 0.002100},
+    {"sl": 16, "name": "संजीव चौहान",                 "guardian": "धर्मपाल",                   "residence": "मटौर",      "share": "5/250",   "area_ha": 0.000500}
+  ],
+
+  "owner_count": 16,
+  "share_denominator": 250,
+  "shares_sum_check": "4+21+2+42+21+3+20+10+10+21+62+2+2+4+21+5 = 250/250 (exact)",
+  "areas_sum_check_ha": 0.025000,
+
+  "mutations": [
+    {
+      "sl": 1,
+      "type": "नामांतरन/परिवर्तन (mutation)",
+      "basis": "ऑनलाइन उत्तराधिकार / 20211113800732002852 / 18-11-2021 / वरासत",
+      "digitised_by": "KUNWAR PAL RATHI (रजिस्ट्रर कानूनगो) / 17-10-2023",
+      "cancelled_out": [{"entry": "1.1", "text": "धर्मपाल / सलेखचन्द / ग्रामवासी", "area_ha": 0.0}],
+      "gata": "798 (11866107980000012)",
+      "registered_in": [
+        {"entry": "1.1", "text": "श्रीमती कौशल्या देवी / धर्मपाल / मटौर"},
+        {"entry": "1.2", "text": "संजीव चौहान / धर्मपाल / मटौर"},
+        {"entry": "1.3", "text": "श्रीमती अनुराधा चौहान / संदीप चौहान / मटौर"},
+        {"entry": "1.4", "text": "अवंतिका नाबालिक आयु 8 वर्ष / संदीप चौहान सं0 श्रीमती अनुराधा चौहान माता स्वयं / मटौर"},
+        {"entry": "1.5", "text": "वेदान्त नाबालिक आयु 5 वर्ष / संदीप चौहान सं0 श्रीमती अनुराधा चौहान माता स्वयं / मटौर"}
+      ],
+      "succession_note": "Court order 1429फ0 dated 18-11-2021: on death of धर्मपाल पुत्र सलेखचन्द (ni. Gram Mataur), the share was recorded in the names of widow कौशल्या देवी, son संजीव चौहान, daughter-in-law अनुराधा चौहान (wife of संदीप) and minors अवंतिका (d/o संदीप) and वेदान्त (s/o संदीप); recorded 16-08-21."
+    },
+    {
+      "sl": 2,
+      "type": "नामांतरन/परिवर्तन (name correction)",
+      "basis": "अन्य / RK-518/30-7-25 / 30-07-2025 / दुरस्ती (संशोधन से)",
+      "digitised_by": "KISHAN CHAND (रजिस्ट्रर कानूनगो) / 14-08-2025",
+      "cancelled_out": [{"entry": "2.1", "text": "अनिल चौहान / ब्रजभूषण / नि.ग्राम", "area_ha": 0.0}],
+      "registered_in": [{"entry": "2.1", "text": "अंकित चौहान / ब्रजभूषण / नि.ग्राम"}],
+      "correction_note": "Order 30-07-25 (RK-518/30-7-25): after reports from क्षेत्रीय लेखपाल (25-07-25), राजस्व निरीक्षक (28-07-25) and राजस्व निरीक्षक कार्यालय (27-07-25), the Tehsildar Sardhana ordered that for khasra 798, 800 and 992मि the wrongly recorded co-holder अनिल चौहान / ब्रजभूषण / नि.ग्राम be corrected to अंकित चौहान पुत्र ब्रजभूषण नि.मटौर."
+    }
+  ],
+
+  "court_orders": [
+    {
+      "ref": "1431फ0 / RST/2544/2024 / T202411520402544",
+      "court": "न्यायालय तहसीलदार सरधना, जनपद मेरठ",
+      "parties": "श्रीमती सुषमा आदि बनाम-",
+      "act": "धारा 209(ज), उत्तर प्रदेश राजस्व संहिता-2006",
+      "order_date": "13-03-2024",
+      "text_summary": "Execution of the earlier order dated 11.07.2019 stayed on three number-rans: Gram Kanauda khata 176 khasra 151 rakba 0.4960 ha and khata 171 khasra 349 rakba 0.0100 ha; Gram Mataur khata 518 khasra 777 rakba 1.0640 ha and khasra 953मि rakba 0.3498 ha (total 1.4831 ha); and khata 158 khasra 798 rakba 0.0250 ha, khasra 800 rakba 0.1270 ha, khasra 992मि rakba 0.3120 ha.",
+      "signed": "ह0अ0 (नटवर सिंह) तहसीलदार सरधना / digital signature KISHAN CHAND / 18-03-2024",
+      "relevance_to_798": "Independently confirms khasra 798 rakba 0.0250 ha under khata 158 (now 155)."
+    }
+  ],
+
+  "encumbrance_abhyukt": [
+    {
+      "entry": 1,
+      "text": "वीरेन्द्र कुमार चौहान took a Canara Bank loan of 550000/- on 09-12-2022; repaid 550000/- on 07-06-2023",
+      "signature": "KUNWAR PAL RATHI (REVENUE INSPECTOR) / 07-06-2023 and 09-12-2022",
+      "status": "loan repaid (encumbrance released)"
+    }
+  ],
+
+  "bhunaksha_plot_report": {
+    "url": "https://upbhunaksha.gov.in/plotreport/13800732118661/798",
+    "printed_at": "Mon Dec 14 2026 21:54:58 GMT+0530 (India Standard Time)",
+    "map_scale": "1:1785",
+    "khata_no": "00155",
+    "plot_no": "798",
+    "area_hectares_printed": 0.025000,
+    "adjacent_khasra_visible_on_map": ["796", "797", "799", "800", "803"],
+    "geometry_note": "The report renders the parcel as a MAP IMAGE only. No machine-readable polygon coordinates are published by BhuNaksha, so parcel-boundary geometry is UNAVAILABLE in this project.",
+    "owner_list_matches_bhulekh": true
+  },
+
+  "data_quality_notes": [
+    "Both documents are 'अप्रमाणित प्रति' (uncertified copies) for information; certified copies must be obtained from e-district/CSC/tehsil computer centre for legal use.",
+    "Shares are printed as x/250; share sum = 250/250 and per-owner areas sum exactly to the printed gata area 0.025000 ha (each 1/250 unit = 0.0001 ha = 1 m²).",
+    "Village recorded area (489.94 ha, from the assignment brief) is a VILLAGE-level figure and must never be used as the parcel area.",
+    "No Aadhaar/PAN numbers are printed in these extracts; none were transcribed."
+  ]
+}

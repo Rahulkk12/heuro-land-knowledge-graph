@@ -1,0 +1,35 @@
+{
+  "question_id": "Q3",
+  "question": "Which village, tehsil and district does the parcel belong to?",
+  "generated": "2026-12-15",
+  "generated_by": "scripts/answer_questions.py (SQL executed against PostgreSQL 16 + PostGIS; no answer hand-typed)",
+  "query_source": "sql/queries.sql",
+  "row_count_total": 1,
+  "confidence_summary": {},
+  "interpretation_notes": [
+    "Administrative join: parcel -> village Mataur (118661) -> tehsil Sardhana (00732) -> district Meerut (138) -> state Uttar Pradesh (09).",
+    "Codes are stored as text so leading zeros ('09', '00732') survive."
+  ],
+  "subqueries": [
+    {
+      "block_id": "Q3",
+      "sql": "SELECT p.parcel_id,\n       p.khasra_no,\n       v.village_code,  v.village_name,  v.village_name_original,\n       t.tehsil_code,   t.tehsil_name,\n       d.district_code, d.district_name,\n       s.state_code,    s.state_name\nFROM parcels p\nJOIN villages v ON v.village_id = p.village_id\nJOIN tehsils t  ON t.tehsil_id  = v.tehsil_id\nJOIN districts d ON d.district_id = t.district_id\nJOIN states s   ON s.state_id   = d.state_id\nWHERE p.khasra_no = '798'\n  AND p.village_id = 'VL_118661';",
+      "row_count": 1,
+      "rows": [
+        {
+          "parcel_id": "P_118661_798",
+          "khasra_no": "798",
+          "village_code": "118661",
+          "village_name": "Mataur",
+          "village_name_original": "मटौर",
+          "tehsil_code": "00732",
+          "tehsil_name": "Sardhana",
+          "district_code": "138",
+          "district_name": "Meerut",
+          "state_code": "09",
+          "state_name": "Uttar Pradesh"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "generated": "2026-12-15",
+  "passed": true,
+  "total_issues": 0,
+  "checks": {
+    "required_fields": [],
+    "administrative_codes": [],
+    "coordinates": [],
+    "dates": [],
+    "data_types": [],
+    "missing_values": [],
+    "duplicates": [],
+    "geometries": [],
+    "foreign_keys": [],
+    "provenance": []
+  }
+}

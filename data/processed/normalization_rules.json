@@ -1,0 +1,95 @@
+{
+  "generated": "2026-12-15",
+  "principles": [
+    "Original values are always preserved alongside normalized values.",
+    "Missing observations become NULL - never zero.",
+    "Nothing is invented: unavailable data is recorded as UNAVAILABLE with a reason.",
+    "Confidence status for every rule: VERIFIED / DERIVED / ESTIMATED / UNAVAILABLE."
+  ],
+  "rules": [
+    {
+      "field": "village_name",
+      "original_example": "मटौर / MATAUR",
+      "normalized_example": "Mataur",
+      "rule": "Unicode NFC normalization + whitespace strip; Devanagari original preserved in name_original; Latin form taken from the assignment brief (official English spelling).",
+      "confidence": "VERIFIED"
+    },
+    {
+      "field": "admin codes",
+      "original_example": "09 / 138 / 00732 / 118661",
+      "normalized_example": "kept as TEXT (zero-padded)",
+      "rule": "Codes stored as strings so leading zeros (09, 00732) are never lost; validated against the assignment brief.",
+      "confidence": "VERIFIED"
+    },
+    {
+      "field": "dashboard metrics",
+      "original_example": "1 / 0 (counts)",
+      "normalized_example": "kept as integers, labelled as displayed values",
+      "rule": "Values transcribed from screenshots are retained verbatim; their business meaning (boolean vs count) is not inferred.",
+      "confidence": "VERIFIED"
+    },
+    {
+      "field": "khasra_no",
+      "original_example": "798",
+      "normalized_example": "'798' (string)",
+      "rule": "Khasra identifiers treated as TEXT (they are not measures and may contain suffixes such as 953मि or 4/250-style fractions).",
+      "confidence": "VERIFIED"
+    },
+    {
+      "field": "area",
+      "original_example": "0.025000 हे०",
+      "normalized_example": "0.025 ha = 250.0 m2",
+      "rule": "Canonical unit = hectare; m2 computed with the exact factor 1 ha = 10,000 m2. NO bigha conversion is applied (local definitions vary; none is documented here).",
+      "confidence": "DERIVED"
+    },
+    {
+      "field": "owner name",
+      "original_example": "श्रीमती अनुराधा चौहान",
+      "normalized_example": "title='श्रीमती', name='अनुराधा चौहान'",
+      "rule": "Honorifics and minority/age markers are split into their own columns; the original string is always kept in owner_name_original. Names are NEVER merged across people. No Latin transliteration is generated (no authoritative Latin spelling exists in the sources - generating one would risk fabrication).",
+      "confidence": "DERIVED"
+    },
+    {
+      "field": "parcel geometry",
+      "original_example": "BhuNaksha map image",
+      "normalized_example": "(empty) + geometry_status=UNAVAILABLE",
+      "rule": "No polygon is drawn, traced or invented; the cadastral map image stays in raw data.",
+      "confidence": "UNAVAILABLE"
+    },
+    {
+      "field": "missing climate values",
+      "original_example": "-999.0 (NASA fill)",
+      "normalized_example": "empty cell / SQL NULL",
+      "rule": "Values equal to the response's declared fill value (-999.0) become NULL - never 0. In this dataset 0 sentinel values were found across 93 observations (0 NULLs present).",
+      "confidence": "VERIFIED"
+    },
+    {
+      "field": "highway ref",
+      "original_example": "NH334",
+      "normalized_example": "NH-334 (alt_name NH-58)",
+      "rule": "Indian highway ref tags are formatted to NH-XXX; the NH-58 alias is recorded with its source (assignment brief) and explicitly marked as not independently verified.",
+      "confidence": "DERIVED"
+    },
+    {
+      "field": "duplicates",
+      "original_example": "same OSM @id appearing twice",
+      "normalized_example": "first occurrence kept",
+      "rule": "Deduplication key = OSM id (type/numeric). 0 duplicate(s) removed.",
+      "confidence": "DERIVED"
+    },
+    {
+      "field": "land cover class",
+      "original_example": "MCD12Q1 LC_Type1 (requested)",
+      "normalized_example": "NULL + availability record",
+      "rule": "Requested product returned no granule for the period: absence recorded in land_cover_availability.json and in the database's data_availability table. No class value is invented and no other year is silently substituted.",
+      "confidence": "UNAVAILABLE"
+    },
+    {
+      "field": "satellite missing values",
+      "original_example": "-999 / empty",
+      "normalized_example": "empty cell / SQL NULL",
+      "rule": "AppEEARS fill values and empty cells become NULL, never 0 (rule 6).",
+      "confidence": "VERIFIED"
+    }
+  ]
+}
