@@ -76,6 +76,8 @@ Hard rules observed throughout (from the assessment brief):
 ```
 heuro-land-knowledge-graph/
 ├── README.md                     ← this file (22 sections, step-by-step)
+├── REPORT.md                     ← complete report (all answers, validation, logs)
+├── REPORT.html / REPORT.pdf      ← the same report as a 41-page printable PDF
 ├── run_all.py                    ← runs all 7 stages in order
 ├── requirements.txt              ← Python dependencies
 ├── .env.example                  ← environment template (real .env is git-ignored)
@@ -109,7 +111,9 @@ heuro-land-knowledge-graph/
 │   ├── validate_data.py          Stage 4 — 10 validation gates
 │   ├── load_database.py          Stage 4 — Docker PostGIS + schema + load
 │   ├── build_graph.py            Stage 5 — knowledge graph → JSON/GraphML/PNG
-│   └── answer_questions.py       Stage 6 — executes SQL → the six outputs
+│   ├── answer_questions.py       Stage 6 — executes SQL → the six outputs
+│   ├── render_evidence.py        builds the 11 HTML evidence pages in screenshots/pages/
+│   └── build_report.py           builds REPORT.md + REPORT.html from the outputs
 ├── sql/
 │   ├── schema.sql                full PostGIS data model (drops + recreates)
 │   ├── indexes.sql               idempotent index creation
@@ -126,6 +130,11 @@ heuro-land-knowledge-graph/
 ├── outputs/
 │   ├── question_1_owner.json … question_6_graph.json   ← the six mandatory answers
 │   └── distances_from_centroid.csv                      ← Q4 side export
+├── screenshots/                 ← evidence screenshots (see Section 16, Step 10)
+│   ├── 01_question_1_owner.png … 06_question_6_graph.png
+│   ├── 07_knowledge_graph.png … 12_ontology.png
+│   ├── pages/                   the HTML pages the screenshots are taken from
+│   └── logs/                    run_all.log + pytest.log (fresh run)
 └── tests/
     └── test_pipeline.py          19 pytest checks across all stages
 ```
@@ -355,6 +364,8 @@ Side export: `outputs/distances_from_centroid.csv` (the full Q4 distance table).
 
 > All values below are copied from the generated outputs (regenerate with
 > `python run_all.py`). Nothing here is typed from memory.
+> Screenshots of every answer page, the validation report, the test suite and
+> the pipeline run live in `screenshots/` (regeneration: Section 16, Step 10).
 
 ### Q1 — Owners of Khasra 798 (16 co-holders, khata 00155)
 
@@ -607,11 +618,34 @@ python -m pytest tests/ -v
 
 → expect **19 passed**.
 
+### Step 10 — Evidence screenshots and the full report
+
+```powershell
+python scripts/render_evidence.py     # rebuilds screenshots/pages/*.html
+# screenshot each page (full-page capture) into screenshots/*.png
+python scripts/build_report.py        # rebuilds REPORT.md + REPORT.html
+chrome --headless --no-pdf-header-footer --print-to-pdf=REPORT.pdf REPORT.html
+```
+
+`screenshots/` contains one PNG per answer (Q1–Q6), plus the knowledge graph,
+validation report, database tables, test suite, pipeline run and ontology —
+each rendered from the real output files, never hand-written.
+`REPORT.md` / `REPORT.pdf` assemble the same outputs into a single document.
+The two logs in `screenshots/logs/` come from the run recorded in Section 16.
+
 ### One-shot alternative
 
 ```powershell
-python run_all.py        # runs steps 2→9 in order, stops at the first failure
+python run_all.py        # runs all 8 pipeline steps in order
 ```
+
+The run stops at the first failure — with one deliberate exception: **step 2
+(acquisition) only refreshes remote data**. If the network is unreachable but
+the step-1 inventory shows the committed raw inputs are intact, `run_all.py`
+prints a warning and **continues offline** from those raw files (the failure
+is still recorded in `data/processed/acquisition_report.json`). Every other
+step aborts the run on a non-zero exit code. This means the whole project
+reproduces on a machine with no internet access at all.
 
 ### Optional: AppEEARS CLI
 

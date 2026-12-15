@@ -15,6 +15,11 @@ Runs the ENTIRE pipeline in order, the same order the README documents:
 Notes:
   * scripts/acquire_appeears.py is intentionally NOT run here (needs NASA
     credentials in the environment); its stored bundle is used instead.
+  * Step 2 is a REFRESH, not an input: if the network is unreachable the
+    failure is recorded in data/processed/acquisition_report.json and the
+    pipeline CONTINUES offline from the committed raw data (provided the
+    step-1 inventory of that raw data passed). Every other step still
+    aborts the run on a non-zero exit code.
   * Every step prints its own output; the run stops at the first failure
     with a non-zero exit code.
 
@@ -41,6 +46,10 @@ STEPS: list[tuple[str, str]] = [
     ("8/8 test suite", None),  # special-cased below
 ]
 
+# A failed network refresh must not kill a pipeline whose inputs (the
+# committed raw files) are intact and already validated by step 1.
+REFRESH_STEPS = {"2/8 acquisition (POWER re-fetch, GIBS imagery)"}
+
 
 def banner(text: str) -> None:
     print("\n" + "=" * 78)
@@ -50,6 +59,7 @@ def banner(text: str) -> None:
 
 def main() -> int:
     started = time.time()
+    inventory_ok = False
     for label, script in STEPS:
         banner(label)
         if script is None:
@@ -58,9 +68,22 @@ def main() -> int:
             cmd = [sys.executable, str(ROOT / script)]
         result = subprocess.run(cmd, cwd=ROOT)
         if result.returncode != 0:
+            if label in REFRESH_STEPS and inventory_ok:
+                print(
+                    f"\nWARNING: {label} failed (exit {result.returncode}).\n"
+                    "  This step only REFRESHES remote data; the step-1\n"
+                    "  inventory shows the committed raw inputs are intact,\n"
+                    "  so the pipeline continues OFFLINE from them.\n"
+                    "  The failure is recorded in\n"
+                    "  data/processed/acquisition_report.json.",
+                    file=sys.stderr, flush=True,
+                )
+                continue
             print(f"\nFAILED at: {label} (exit {result.returncode})",
                   file=sys.stderr)
             return result.returncode
+        if label.startswith("1/"):
+            inventory_ok = True
 
     banner(f"PIPELINE COMPLETE in {time.time() - started:.1f} s")
     print("Key outputs:")
