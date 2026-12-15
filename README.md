@@ -275,6 +275,8 @@ with GiST indexes, distances via `::geography` (true metres, geodesic), and
 `CHECK` constraints on `confidence_status` and `availability.status`.
 `sql/schema.sql` drops and recreates the schema, so loading is fully re-runnable.
 
+![Database —17 tables with row counts and PostGIS geometry columns](screenshots/09_database_tables.png)
+
 ---
 
 ## 10. Stage 5 — Ontology design
@@ -302,6 +304,8 @@ Modelling rules baked into the spec:
    observation and missing parcel polygon are `DataAvailability` nodes with
    `status "UNAVAILABLE"` and no observation edge.
 4. There is deliberately **no** `LandCoverObservation` class instance in this graph.
+
+<img src="screenshots/12_ontology.png" alt="Ontology specification — classes, properties, relationships" width="700">
 
 ---
 
@@ -331,6 +335,8 @@ Edge breakdown:
 
 The two `DataAvailability` nodes (`AVAIL_MCD12Q1_LC_TYPE1`,
 `AVAIL_PARCEL_POLYGON`) have **no edges** — a test enforces this.
+
+![Knowledge graph — 434 nodes / 464 edges](screenshots/07_knowledge_graph.png)
 
 ---
 
@@ -393,6 +399,8 @@ Guardians, residences, mutations (succession 18-11-2021, app. no.
 20211113800732002852; correction RK-518/30-7-25) and court order 1431फ0 are in
 `outputs/question_1_owner.json` and the transcription file.
 
+![Q1 — full answer page (16 co-holders, SQL, interpretation notes)](screenshots/01_question_1_owner.png)
+
 ### Q2 — Area
 
 `0.025000 हे० → **0.025 ha = 250.0 m²** (canonical unit: hectare)`.
@@ -400,9 +408,13 @@ Village area **489.94 ha is shown only as a labelled contrast**
 (`village_area_hectares_labelled_not_parcel`) — never as the parcel area.
 Confidence: VERIFIED by two independent official documents.
 
+![Q2 — parcel area and normalized unit](screenshots/02_question_2_area.png)
+
 ### Q3 — Location
 
 `P_118661_798 → Mataur (118661) → Sardhana (00732) → Meerut (138) → Uttar Pradesh (09)`
+
+![Q3 — administrative chain of the parcel](screenshots/03_question_3_location.png)
 
 ### Q4 — Nearby infrastructure (all distances **ESTIMATED from the village centroid**)
 
@@ -419,6 +431,8 @@ Also within 5 km: Eastern Dedicated Freight Corridor (~904 m), Meerut Bypass,
 Kali Nadi and canal/stream features. *Every row carries*
 `distance_basis = village_centroid_estimate` *and* `distance_note = "ESTIMATED …
 NOT from parcel boundary"`.
+
+<img src="screenshots/04_question_4_infrastructure.png" alt="Q4 — all 76 nearby-infrastructure rows with estimated distances" width="440">
 
 ### Q5 — Observations
 
@@ -447,11 +461,15 @@ gap; both were rejected by the quality gate and **retained as labelled
 evidence**. The stored usable tile is **2026-10-10** (mean 124, stddev 27.4,
 0 % no-data). Imagery only — it carries no NDVI/land-cover/elevation values.
 
+![Q5 — climate, satellite and land-cover availability (UNAVAILABLE)](screenshots/05_question_5_observations.png)
+
 ### Q6 — Relationship graph
 
 434 nodes / 464 edges (breakdown in Section 11). The Q6 SQL edge list returns
 **464 rows — exactly the graph's edge count** (a test enforces this).
 Files: `graph/knowledge_graph.{json,graphml,png}`.
+
+<img src="screenshots/06_question_6_graph.png" alt="Q6 — edge list (464 rows), graph statistics and UNAVAILABLE records" width="420">
 
 ---
 
@@ -576,6 +594,8 @@ python scripts/validate_data.py
 values, duplicates, geometries, foreign keys, provenance). **Exit 0 = pass**;
 result stored in `data/processed/validation_report.json`.
 
+![Validation report — all 10 gates PASS](screenshots/08_validation_report.png)
+
 ### Step 6 — Build the database (starts Docker automatically)
 
 ```powershell
@@ -633,6 +653,25 @@ each rendered from the real output files, never hand-written.
 `REPORT.md` / `REPORT.pdf` assemble the same outputs into a single document.
 The two logs in `screenshots/logs/` come from the run recorded in Section 16.
 
+<img src="screenshots/11_pipeline_run.png" alt="Full pipeline run — python run_all.py, all 7 stages green" width="400">
+
+All12 screenshots:
+
+| # | File | Shows |
+|---|---|---|
+| 01 | `01_question_1_owner.png` | Q1 — 16 co-holders, SQL, notes |
+| 02 | `02_question_2_area.png` | Q2 — 0.025 ha = 250 m², village-area contrast |
+| 03 | `03_question_3_location.png` | Q3 — Mataur → Sardhana → Meerut → UP |
+| 04 | `04_question_4_infrastructure.png` | Q4 — 76 rows, ESTIMATED distances |
+| 05 | `05_question_5_observations.png` | Q5 — 31 climate days, NDVI, land cover UNAVAILABLE |
+| 06 | `06_question_6_graph.png` | Q6 — 464-edge list, graph stats |
+| 07 | `07_knowledge_graph.png` | rendered knowledge graph |
+| 08 | `08_validation_report.png` | 10 validation gates |
+| 09 | `09_database_tables.png` | 17 tables + PostGIS geometry columns |
+| 10 | `10_test_suite.png` | pytest — 19 passed |
+| 11 | `11_pipeline_run.png` | full `run_all.py` run |
+| 12 | `12_ontology.png` | ontology specification |
+
 ### One-shot alternative
 
 ```powershell
@@ -687,6 +726,8 @@ docker rm -f heuro-postgis    # delete the container (data gone; re-run Step 6)
 | Forbidden values | no `21.882` anywhere; `489.94` only ever appears with a village-area label |
 
 Run: `python -m pytest tests/ -v` (or as part of `python run_all.py`).
+
+![Test suite — 19 passed](screenshots/10_test_suite.png)
 
 ---
 
