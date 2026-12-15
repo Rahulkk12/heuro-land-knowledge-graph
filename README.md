@@ -275,7 +275,7 @@ with GiST indexes, distances via `::geography` (true metres, geodesic), and
 `CHECK` constraints on `confidence_status` and `availability.status`.
 `sql/schema.sql` drops and recreates the schema, so loading is fully re-runnable.
 
-![Database —17 tables with row counts and PostGIS geometry columns](screenshots/09_database_tables.png)
+![Database — 17 tables with row counts and PostGIS geometry columns](screenshots/09_database_tables.png)
 
 ---
 
@@ -655,7 +655,7 @@ The two logs in `screenshots/logs/` come from the run recorded in Section 16.
 
 <img src="screenshots/11_pipeline_run.png" alt="Full pipeline run — python run_all.py, all 7 stages green" width="400">
 
-All12 screenshots:
+All 12 screenshots:
 
 | # | File | Shows |
 |---|---|---|
