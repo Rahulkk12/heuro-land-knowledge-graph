@@ -294,7 +294,78 @@ regenerating instances never touches the schema.
 * **`ontology.ttl`** — the same classes/properties as RDF/Turtle (namespaces
   `hk:`, `geo:`, `prov:`, `xsd:`).
 * **`ontology.mmd`** — Mermaid class diagram with VERIFIED / ESTIMATED /
-  UNAVAILABLE styling.
+  UNAVAILABLE styling (rendered below).
+
+**Ontology diagram** (classes, relationships, and the deliberately-absent edges):
+
+```mermaid
+graph TD
+    subgraph ADMIN["Administrative hierarchy (VERIFIED joins)"]
+        ST["State<br/>Uttar Pradesh · 09"]
+        DT["District<br/>Meerut · 138"]
+        TH["Tehsil<br/>Sardhana · 00732"]
+        VL["Village<br/>Mataur · 118661<br/>village area 489.94 ha"]
+    end
+
+    subgraph PARCEL["Selected parcel"]
+        P["Parcel<br/>P_118661_798<br/>khata 00155 · area 0.025 ha"]
+        K["Khasra<br/>798 (text id)<br/>gata code 11866107980000012"]
+        O1["Owner 1..16<br/>16 recorded co-holders<br/>shares 250/250"]
+    end
+
+    subgraph ENV["Environment around the reference point"]
+        RD["Road / NH-334"]
+        RS["RailwayStation<br/>Daurala DRLA"]
+        WB["WaterBody<br/>Kali Nadi · canal · streams"]
+        CL["ClimateObservation ×31<br/>T2M · PRECTOTCORR · ALLSKY_SFC_SW_DWN"]
+        SO["SatelliteObservation ×3<br/>NDVI ×2 · elevation ×1"]
+        SI["SatelliteImage ×2<br/>GIBS MODIS TrueColor<br/>usable 2026-10-10 · rejected 2026-10-15"]
+    end
+
+    subgraph GAPS["Transparent absences (never faked)"]
+        LC["DataAvailability<br/>MCD12Q1 LC_Type1<br/>status UNAVAILABLE"]
+        GEOM["DataAvailability<br/>parcel polygon<br/>status UNAVAILABLE"]
+    end
+
+    subgraph PROV["Provenance"]
+        PR["ProvenanceRecord<br/>source · date · rule · confidence"]
+    end
+
+    ST -->|"located_in"| DT
+    DT -->|"located_in"| TH
+    TH -->|"located_in"| VL
+    VL -->|"located_in"| P
+    P -->|"has_khasra"| K
+    P -->|"owned_by ×16 [VERIFIED]"| O1
+
+    P -.->|"near · metres [ESTIMATED<br/>from village centroid]"| RD
+    P -.->|"near · metres [ESTIMATED]"| RS
+    P -.->|"near · metres [ESTIMATED]"| WB
+    P -->|"has_climate_observation [same reference point]"| CL
+    P -->|"has_satellite_observation [point sample]"| SO
+    P -->|"observed_in [imagery, not measurement]"| SI
+
+    P -.->|"no edge created"| LC
+    P -.->|"geometry NULL"| GEOM
+
+    P -->|"has_provenance"| PR
+    O1 -->|"has_provenance"| PR
+    CL -->|"has_provenance"| PR
+    SO -->|"has_provenance"| PR
+
+    classDef verified fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+    classDef estimated fill:#fff8e1,stroke:#f9a825,color:#e65100
+    classDef unavailable fill:#ffebee,stroke:#c62828,color:#b71c1c,stroke-dasharray: 5 5
+    classDef prov fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+
+    class ST,DT,TH,VL,P,K,O1,CL,SO,SI verified
+    class RD,RS,WB estimated
+    class LC,GEOM unavailable
+    class PR prov
+```
+
+Solid green = VERIFIED, dashed amber = ESTIMATED, dotted red = UNAVAILABLE
+(no observation edge is ever drawn to those two nodes).
 
 Modelling rules baked into the spec:
 
